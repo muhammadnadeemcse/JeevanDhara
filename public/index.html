@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JeevanDhara | Digital Emergency Blood Availability & Donor Network</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="drop_icon.png">
+</head>
+<body>
+
+  <!-- Top Announcement & Status Bar -->
+  <aside class="top-announcement-bar">
+    <div class="web-container bar-flex">
+      <div class="bar-left">
+        <span class="live-pulse-badge"><span class="pulse-ring"></span> LIVE CONNECTED</span>
+        <span class="bar-divider">|</span>
+        <span class="bar-item">📍 Bangalore Region Hub • Vemana IT Health Grid</span>
+        <span class="bar-divider">|</span>
+        <span class="bar-item">🚨 24x7 Distress Helpline: <strong>+91 80 2553 5151</strong></span>
+      </div>
+      <div class="bar-right">
+        <a href="JeevanDhara.apk" class="bar-apk-link" download>📱 Download Android App (.APK)</a>
+        <span class="bar-divider">|</span>
+        <button class="bar-btn" onclick="openHospitalModal()">🏥 Hospital Staff Portal</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Live Emergency Broadcast Alert Ticker (Slide 8 Priority Dispatch) -->
+  <section id="emergencyTicker" class="emergency-broadcast-strip" style="display: none;">
+    <div class="web-container ticker-flex">
+      <div class="ticker-beacon">
+        <span class="ticker-pulse-anim"></span>
+        <span class="ticker-tag">URGENT DISTRESS</span>
+      </div>
+      <div class="ticker-message" id="tickerText">
+        Loading emergency alerts...
+      </div>
+      <button class="btn btn-sm btn-white-danger" onclick="navigateToSection('emergency-section')">
+        Respond & Mobilize ➔
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Website Header & Navigation -->
+  <header class="main-header" id="mainHeader">
+    <div class="web-container nav-flex">
+      <a href="#" class="brand-link" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <img src="logo.png" alt="JeevanDhara - Digital Emergency Blood Portal" class="brand-logo" onerror="this.style.display='none'; document.getElementById('textBrandFallback').style.display='flex';">
+        <div id="textBrandFallback" class="brand-text-fallback" style="display: none;">
+          <span class="brand-icon">🩸</span>
+          <div class="brand-titles">
+            <span class="brand-name"><strong class="c-navy">Jeevan</strong><strong class="c-crimson">Dhara</strong></span>
+            <span class="brand-motto">DIGITAL EMERGENCY BLOOD PORTAL</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-menu">
+        <a href="#search-section" class="nav-link active" onclick="setActiveNav(this)">🔍 Find Blood</a>
+        <a href="#stock-section" class="nav-link" onclick="setActiveNav(this)">📊 Live Stock Matrix</a>
+        <a href="#clinical-tools" class="nav-link" onclick="setActiveNav(this)">🧪 Clinical Tools</a>
+        <a href="#donors-section" class="nav-link" onclick="setActiveNav(this)">🙋 Donor Registry</a>
+        <a href="#emergency-section" class="nav-link" onclick="setActiveNav(this)">🚨 Emergency SOS</a>
+      </nav>
+
+      <!-- Header CTAs -->
+      <div class="header-actions">
+        <button class="btn btn-outline-navy" onclick="openHospitalModal()">
+          🏥 Hospital Login
+        </button>
+        <button class="btn btn-crimson btn-glow" onclick="navigateToSection('emergency-section')">
+          🚨 Request Blood
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION: Enterprise Healthcare Portal Banner -->
+  <section class="hero-section">
+    <div class="web-container hero-grid">
+      
+      <!-- Hero Left: Mission, Impact & Real-time Metrics -->
+      <div class="hero-left">
+        <div class="hero-badge-pill">
+          <span class="badge-icon">🏛️</span>
+          <span>Semester 3 Capstone Project • Vemana Institute of Technology (CSE - Data Science)</span>
+        </div>
+        <h1 class="hero-heading">
+          Keeping the Flow of Life Moving with <span class="gradient-text">Real-Time Blood Availability.</span>
+        </h1>
+        <p class="hero-subtext">
+          JeevanDhara eliminates the tragic "Golden Hour" search delays by uniting voluntary donors, hospitals, and critical patients into a single, fraud-free digital ecosystem with instant compatibility routing.
+        </p>
+
+        <!-- Live KPI Badges -->
+        <div class="hero-kpi-row">
+          <div class="hero-kpi-box">
+            <div class="kpi-number" id="heroUnits">--</div>
+            <div class="kpi-label">Available Blood Units</div>
+          </div>
+          <div class="hero-kpi-box">
+            <div class="kpi-number" id="heroDonors">--</div>
+            <div class="kpi-label">OTP-Verified Donors</div>
+          </div>
+          <div class="hero-kpi-box">
+            <div class="kpi-number" id="heroHospitals">--</div>
+            <div class="kpi-label">Partner Blood Banks</div>
+          </div>
+          <div class="hero-kpi-box danger-box">
+            <div class="kpi-number text-crimson" id="heroAlerts">--</div>
+            <div class="kpi-label">Active Emergencies</div>
+          </div>
+        </div>
+
+        <div class="hero-features-list">
+          <div class="feat-item">🛡️ <strong>Fraud-Free Registry:</strong> 6-Digit OTP verification</div>
+          <div class="feat-item">⚡ <strong>Slide 8 Decision Engine:</strong> Zero-latency donor mobilization</div>
+          <div class="feat-item">🗄️ <strong>ACID Compliant:</strong> Real-time hospital stock sync</div>
+        </div>
+      </div>
+
+      <!-- Hero Right: Interactive Search Console (Slide 8 Algorithmic Engine) -->
+      <div class="hero-right" id="search-section">
+        <div class="search-console-card">
+          <div class="console-header">
+            <div class="console-tag">SLIDE 8 SEARCH & DECISION ENGINE</div>
+            <h3>Check Real-Time Availability</h3>
+            <p>Direct query against authorized hospital blood bank inventories.</p>
+          </div>
+
+          <form id="heroSearchForm" class="console-form">
+            <div class="form-group-web">
+              <label for="searchBloodGroup">Required Blood Group <span class="req">*</span></label>
+              <select id="searchBloodGroup" class="web-select" required>
+                <option value="">Select Blood Group</option>
+                <option value="O+">O Positive (O+)</option>
+                <option value="O-">O Negative (O-) • Universal Donor</option>
+                <option value="A+">A Positive (A+)</option>
+                <option value="A-">A Negative (A-)</option>
+                <option value="B+">B Positive (B+)</option>
+                <option value="B-">B Negative (B-)</option>
+                <option value="AB+">AB Positive (AB+) • Universal Recipient</option>
+                <option value="AB-">AB Negative (AB-)</option>
+              </select>
+            </div>
+
+            <div class="form-group-web">
+              <label for="searchCity">City / Geographical Area</label>
+              <div class="input-with-icon">
+                <span class="input-icon">📍</span>
+                <input type="text" id="searchCity" class="web-input" placeholder="e.g. Bangalore" value="Bangalore">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-crimson btn-block btn-search">
+              <span>Execute Availability Query</span> ⚡
+            </button>
+          </form>
+
+          <div class="console-footnote">
+            <span>💡 If hospital stock is zero, the engine automatically routes to verified voluntary donors.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SEARCH RESULTS CONTAINER (Expansive Desktop Display) -->
+  <section id="searchResultsSection" class="results-section" style="display: none;">
+    <div class="web-container">
+      <div class="results-header-box" id="resultsHeaderBox">
+        <!-- Injected via JS -->
+      </div>
+      <div class="results-grid" id="resultsGrid">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: LIVE BLOOD STOCK MATRIX (ACID Compliant Inventory) -->
+  <section class="page-section bg-slate" id="stock-section">
+    <div class="web-container">
+      <div class="section-intro">
+        <div class="section-pill">MODULE 2: INVENTORY TRANSPARENCY</div>
+        <h2 class="section-heading">Live Hospital Blood Stock Matrix</h2>
+        <p class="section-subheading">
+          Real-time ACID-compliant inventory synced directly from accredited hospital blood banks across Bangalore.
+        </p>
+      </div>
+
+      <!-- 8 Blood Group Aggregated Badges Grid -->
+      <div class="stock-cards-grid" id="webStockSummaryGrid">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Real-Time Dynamic Stream Ribbon -->
+      <div class="live-stream-ribbon">
+        <div class="lsr-left">
+          <span class="live-pulse-badge"><span class="pulse-ring"></span> 🔴 LIVE AUTO-SYNC ACTIVE</span>
+          <span class="lsr-stats" id="liveSyncStats">Pulsing live transactions across 8 Bangalore hospital centers</span>
+        </div>
+        <div class="lsr-right">
+          <span class="lsr-timer" id="liveSyncTimer">Next pulse in: <strong>7s</strong></span>
+          <button class="btn btn-sm btn-crimson" onclick="triggerManualStockPulse()" title="Manually trigger a real-time blood transaction event">
+            ⚡ Trigger Transfusion Pulse
+          </button>
+        </div>
+      </div>
+
+      <!-- Real-Time Activity Log Ticker Strip -->
+      <div class="live-activity-ticker-wrap">
+        <div class="ticker-badge">LIVE AUDIT FEED</div>
+        <div class="ticker-feed-marquee" id="liveActivityTicker">
+          <span>Connecting to real-time Bangalore blood transaction stream...</span>
+        </div>
+      </div>
+
+      <!-- Hospital Detailed Stock Table -->
+      <div class="table-container-card">
+        <div class="table-card-top">
+          <div class="table-title-group">
+            <h3>Accredited Hospital Inventory Ledger (Bangalore Real-Time Network)</h3>
+            <span class="table-subtitle">Live auto-updating inventory synced across 8 accredited blood banks</span>
+          </div>
+          <div class="table-actions">
+            <input type="text" id="filterHospitalInput" placeholder="Filter by hospital or locality..." class="table-filter-input" onkeyup="filterHospitalTable()">
+            <button class="btn btn-sm btn-outline-navy" onclick="loadStockData(true)">🔄 Force Refresh</button>
+          </div>
+        </div>
+
+        <div class="responsive-table-wrap">
+          <table class="web-data-table" id="hospitalStockTable">
+            <thead>
+              <tr>
+                <th>Hospital & Accreditation</th>
+                <th>City / Area</th>
+                <th>24x7 Direct Contact</th>
+                <th class="th-bg">A+</th>
+                <th class="th-bg">A-</th>
+                <th class="th-bg">B+</th>
+                <th class="th-bg">B-</th>
+                <th class="th-bg">AB+</th>
+                <th class="th-bg">AB-</th>
+                <th class="th-bg">O+</th>
+                <th class="th-bg">O-</th>
+                <th class="th-total">Total Units</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="hospitalStockTableBody">
+              <!-- Injected via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CLINICAL TOOLS (Compatibility Matrix & 90-Day Calculator) -->
+  <section class="page-section" id="clinical-tools">
+    <div class="web-container">
+      <div class="section-intro">
+        <div class="section-pill">CLINICAL DECISION TOOLS</div>
+        <h2 class="section-heading">Interactive Transfusion & Eligibility Suite</h2>
+        <p class="section-subheading">
+          Visual medical tools to check blood compatibility pathways and manage donor safety intervals.
+        </p>
+      </div>
+
+      <div class="tools-dual-grid">
+
+        <!-- Tool 1: Interactive Compatibility Explorer -->
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <div class="tool-icon-box">🧪</div>
+            <div>
+              <h3>Blood Compatibility Matrix</h3>
+              <p>Select any blood group to inspect donor-recipient pathways:</p>
+            </div>
+          </div>
+
+          <div class="tool-pills-row">
+            <button class="compat-select-pill active" onclick="selectWebCompatGroup('O+')">O+</button>
+            <button class="compat-select-pill" onclick="selectWebCompatGroup('O-')">O-</button>
+            <button class="compat-select-pill" onclick="selectWebCompatGroup('A+')">A+</button>
+            <button class="compat-select-pill" onclick="selectWebCompatGroup('A-')">A-</button>
+            <button class="compat-select-pill" onclick="selectWebCompatGroup('B+')">B+</button>
+            <button class="compat-select-pill" onclick="selectWebCompatGroup('B-')">B-</button>
+            <button class="compat-select-pill" onclick="selectWebCompatGroup('AB+')">AB+</button>
+            <button class="compat-select-pill" onclick="selectWebCompatGroup('AB-')">AB-</button>
+          </div>
+
+          <div class="compat-results-pane" id="webCompatDisplayBox">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <!-- Tool 2: 90-Day Donation Interval Calculator -->
+        <div class="tool-card">
+          <div class="tool-card-header">
+            <div class="tool-icon-box">⏳</div>
+            <div>
+              <h3>90-Day Donation Interval Calculator</h3>
+              <p>Slide 10 Roadmap: Automated tracking of mandatory recovery intervals.</p>
+            </div>
+          </div>
+
+          <div class="calc-body">
+            <label class="calc-label">Select the date of your last whole blood donation:</label>
+            <div class="input-with-icon">
+              <span class="input-icon">📅</span>
+              <input type="date" id="webDonationDateInput" class="web-input" onchange="calculateWebEligibility()">
+            </div>
+
+            <div class="calc-status-box" id="webEligibilityResultBox">
+              <span class="status-icon">ℹ️</span>
+              <div class="status-text">
+                <strong>Interval Check Ready</strong>
+                <p>Pick a date above to verify your medical eligibility for whole blood donation.</p>
+              </div>
+            </div>
+
+            <div class="medical-notice">
+              <strong>Medical Standard:</strong> Healthy adults require a minimum of 90 days (12 weeks) between donations to allow complete regeneration of iron stores and red blood cell count.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: VOLUNTARY DONOR REGISTRY (OTP Authentication) -->
+  <section class="page-section bg-slate" id="donors-section">
+    <div class="web-container">
+      <div class="section-intro">
+        <div class="section-pill">MODULE 1: VERIFIED REGISTRY</div>
+        <h2 class="section-heading">Verified Voluntary Donor Network</h2>
+        <p class="section-subheading">
+          Eliminating "Dead Contacts" through mandatory 6-digit OTP phone authentication.
+        </p>
+      </div>
+
+      <div class="donor-dual-grid">
+        
+        <!-- Registration Form Card -->
+        <div class="web-card">
+          <div class="card-head-bar">
+            <h3>Register as a Hero Donor</h3>
+            <span class="badge-green">Instant OTP Verification</span>
+          </div>
+          <p class="card-sub">Your contact details are encrypted and authenticated to prevent fraudulent requests.</p>
+
+          <form id="webDonorForm" class="web-styled-form">
+            <div class="form-row-2">
+              <div class="form-group-web">
+                <label>Full Legal Name <span class="req">*</span></label>
+                <input type="text" id="webDonorName" class="web-input" placeholder="e.g. Arvind Swamy" required>
+              </div>
+              <div class="form-group-web">
+                <label>Mobile Number (For OTP & Alerts) <span class="req">*</span></label>
+                <input type="tel" id="webDonorPhone" class="web-input" placeholder="e.g. +91 98450 12345" required>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group-web">
+                <label>Blood Group <span class="req">*</span></label>
+                <select id="webDonorBloodGroup" class="web-select" required>
+                  <option value="">Select Blood Group</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                </select>
+              </div>
+              <div class="form-group-web">
+                <label>City <span class="req">*</span></label>
+                <input type="text" id="webDonorCity" class="web-input" value="Bangalore" required>
+              </div>
+            </div>
+
+            <div class="form-group-web">
+              <label>Locality / Address</label>
+              <input type="text" id="webDonorAddress" class="web-input" placeholder="e.g. Koramangala 4th Block, Bengaluru">
+            </div>
+
+            <button type="submit" class="btn btn-crimson btn-block">
+              Submit & Dispatch 6-Digit OTP 📲
+            </button>
+          </form>
+        </div>
+
+        <!-- Verified Donors Directory Table Card -->
+        <div class="web-card">
+          <div class="card-head-bar">
+            <h3>Verified Donors Directory</h3>
+            <button class="btn btn-sm btn-outline-navy" onclick="loadDonorsList()">🔄 Refresh</button>
+          </div>
+          <p class="card-sub">Active members ready for voluntary mobilization:</p>
+
+          <div class="responsive-table-wrap max-h-400">
+            <table class="web-data-table">
+              <thead>
+                <tr>
+                  <th>Donor Name</th>
+                  <th>Blood Group</th>
+                  <th>Contact</th>
+                  <th>City</th>
+                  <th>Availability</th>
+                  <th>Toggle</th>
+                </tr>
+              </thead>
+              <tbody id="webDonorsTableBody">
+                <!-- Injected via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: EMERGENCY SOS COMMAND CENTER (Slide 8 Priority Dispatch) -->
+  <section class="page-section" id="emergency-section">
+    <div class="web-container">
+      <div class="section-intro">
+        <div class="section-pill danger-pill">MODULE 4: DISTRESS BROADCAST</div>
+        <h2 class="section-heading text-crimson">Emergency Distress Command Center</h2>
+        <p class="section-subheading">
+          Instantly dispatch priority distress alerts to all group-compatible verified voluntary donors in the patient's vicinity.
+        </p>
+      </div>
+
+      <div class="sos-dual-grid">
+
+        <!-- Emergency Request Form -->
+        <div class="web-card sos-border-card">
+          <div class="sos-card-header">
+            <div class="sos-pulse-circle">🚨</div>
+            <div>
+              <h3>Raise Critical Distress Request</h3>
+              <p>Simulates priority SMS queue dispatch to compatible donors</p>
+            </div>
+          </div>
+
+          <form id="webEmergencyForm" class="web-styled-form">
+            <div class="form-row-2">
+              <div class="form-group-web">
+                <label>Patient Full Name <span class="req">*</span></label>
+                <input type="text" id="webAlertPatient" class="web-input" placeholder="e.g. Deepa Sharma" required>
+              </div>
+              <div class="form-group-web">
+                <label>Hospital & Ward Details <span class="req">*</span></label>
+                <input type="text" id="webAlertHospital" class="web-input" placeholder="e.g. St. Johns Hospital, ICU Ward 3" required>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group-web">
+                <label>Blood Group Required <span class="req">*</span></label>
+                <select id="webAlertBloodGroup" class="web-select" required>
+                  <option value="">Select Group</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                </select>
+              </div>
+              <div class="form-group-web">
+                <label>Units Needed <span class="req">*</span></label>
+                <input type="number" id="webAlertUnits" class="web-input" min="1" max="10" value="2" required>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group-web">
+                <label>Emergency Attendant Phone <span class="req">*</span></label>
+                <input type="tel" id="webAlertPhone" class="web-input" placeholder="+91 98450 99887" required>
+              </div>
+              <div class="form-group-web">
+                <label>City <span class="req">*</span></label>
+                <input type="text" id="webAlertCity" class="web-input" value="Bangalore" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-crimson btn-block btn-lg">
+              🚨 BROADCAST EMERGENCY DISTRESS SIGNAL
+            </button>
+          </form>
+        </div>
+
+        <!-- Live Emergency Dispatch Log Card -->
+        <div class="web-card">
+          <div class="card-head-bar">
+            <h3>Active Distress Feeds & Queue</h3>
+            <span class="live-pulse-badge red">Real-Time Sync</span>
+          </div>
+          <p class="card-sub">Current urgent transfusion distress logs across Bangalore:</p>
+
+          <div class="emergency-feed-scroller" id="webEmergencyFeed">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ANDROID APP SHOWCASE BANNER -->
+  <section class="app-showcase-section">
+    <div class="web-container showcase-grid">
+      <div class="showcase-left">
+        <span class="showcase-pill">MOBILE COMPANION</span>
+        <h2>Access JeevanDhara On Your Android Device</h2>
+        <p>
+          Experience our dedicated mobile client featuring a MyGate-style community layout, native phone dialer integration, offline storage caching, and instant emergency notifications.
+        </p>
+        <div class="showcase-features">
+          <div class="sf-item">✓ 100% Offline Capability (Zero "Web page not available" errors)</div>
+          <div class="sf-item">✓ Official JeevanDhara Blood Drop & ECG Launcher Icon</div>
+          <div class="sf-item">✓ One-Tap Native Dialer for immediate donor mobilization</div>
+        </div>
+        <div class="showcase-actions">
+          <a href="JeevanDhara.apk" class="btn btn-crimson btn-lg" download>
+            <span>📱 Download JeevanDhara.apk (~12 MB)</span>
+          </a>
+          <button class="btn btn-outline-white" onclick="showApkModal()">
+            Installation Guide ➔
+          </button>
+        </div>
+      </div>
+      <div class="showcase-right">
+        <div class="mobile-phone-frame">
+          <div class="phone-screen-mockup">
+            <div class="mock-top">
+              <span class="mock-loc">📍 Bengaluru, Koramangala</span>
+              <span class="mock-bell">🔔</span>
+            </div>
+            <div class="mock-card">
+              <img src="logo.png" alt="Logo" class="mock-logo">
+              <div class="mock-sos-btn">🚨 EMERGENCY SOS</div>
+            </div>
+            <div class="mock-grid">
+              <div class="mock-tile">🔍 Search</div>
+              <div class="mock-tile">📊 Stock</div>
+              <div class="mock-tile">🙋 Donate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOSPITAL STAFF PORTAL MODAL -->
+  <div id="hospitalModal" class="web-modal-backdrop" style="display: none;">
+    <div class="web-modal-dialog">
+      <div class="modal-dialog-head">
+        <div>
+          <h3>🏥 Authorized Hospital Inventory Portal</h3>
+          <p>Hospital staff login to update live blood stock numbers (ACID Compliant)</p>
+        </div>
+        <button class="modal-close-btn" onclick="closeHospitalModal()">✕</button>
+      </div>
+
+      <div id="hospLoginBox" class="modal-body-pad">
+        <form id="webHospLoginForm" class="web-styled-form">
+          <div class="form-group-web">
+            <label>Hospital License No. or Email <span class="req">*</span></label>
+            <input type="text" id="webHospEmail" class="web-input" value="BB-KA-2024-001" required>
+          </div>
+          <div class="form-group-web">
+            <label>Staff Password <span class="req">*</span></label>
+            <input type="password" id="webHospPass" class="web-input" value="hospital123" required>
+          </div>
+          <div class="demo-cred-note">
+            💡 <strong>Demo Credentials:</strong> License: <code>BB-KA-2024-001</code> | Password: <code>hospital123</code>
+          </div>
+          <button type="submit" class="btn btn-crimson btn-block">
+            Sign In to Inventory Console
+          </button>
+        </form>
+      </div>
+
+      <!-- Logged In Stock Manager -->
+      <div id="hospDashboardBox" class="modal-body-pad" style="display: none;">
+        <div class="dash-hosp-title-bar">
+          <div>
+            <h4 id="webLoggedHospName">Vemana Medical Center</h4>
+            <span id="webLoggedHospInfo" class="text-muted">License: BB-KA-2024-001</span>
+          </div>
+          <button class="btn btn-sm btn-outline-navy" onclick="logoutWebHospital()">Sign Out</button>
+        </div>
+        
+        <h5 class="mt-20 mb-10">Real-Time Units Editor:</h5>
+        <div class="stock-editor-web-grid" id="webHospitalStockInputs">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OTP VERIFICATION MODAL -->
+  <div id="otpModal" class="web-modal-backdrop" style="display: none;">
+    <div class="web-modal-dialog small-dialog">
+      <div class="modal-dialog-head">
+        <h3>📲 6-Digit OTP Verification</h3>
+        <button class="modal-close-btn" onclick="closeOtpModal()">✕</button>
+      </div>
+      <div class="modal-body-pad text-center">
+        <div class="otp-dialog-icon">🛡️</div>
+        <h4>Verify Phone Number</h4>
+        <p class="modal-p">We simulated an SMS dispatch to <strong id="modalPhone">+91 ...</strong></p>
+        
+        <div class="otp-pill-code-banner">
+          <span>SMS Gateway Simulation Code:</span>
+          <strong id="modalDemoOtp">123456</strong>
+        </div>
+
+        <div class="otp-input-wrap">
+          <input type="text" id="otpInputField" maxlength="6" placeholder="• • • • • •" class="otp-large-input" autocomplete="one-time-code">
+        </div>
+
+        <button class="btn btn-crimson btn-block btn-lg" onclick="submitOtpVerification()">
+          Verify & Join Network ✓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APK GUIDE MODAL -->
+  <div id="apkGuideModal" class="web-modal-backdrop" style="display: none;">
+    <div class="web-modal-dialog">
+      <div class="modal-dialog-head">
+        <h3>📱 Android App Installation Guide</h3>
+        <button class="modal-close-btn" onclick="closeApkModal()">✕</button>
+      </div>
+      <div class="modal-body-pad">
+        <ol class="apk-steps-list">
+          <li>Download <strong>JeevanDhara.apk</strong> onto your computer or Android smartphone.</li>
+          <li>Transfer to your phone via WhatsApp, USB cable, or Google Drive.</li>
+          <li>Tap on <code>JeevanDhara.apk</code> and select <strong>Install</strong>.</li>
+          <li>If prompted, enable <em>"Allow installation from this source"</em> in Android Settings.</li>
+          <li>Launch the app to access the native MyGate-style mobile experience!</li>
+        </ol>
+        <a href="JeevanDhara.apk" class="btn btn-crimson btn-block mt-20" download>
+          Download JeevanDhara.apk Now (~12 MB)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING REAL-TIME EMERGENCY AI CHATBOT (JeevanBot 🩺) -->
+  <div id="chatLauncherBtn" class="chat-launcher" onclick="toggleChatWindow()">
+    <div class="chat-launcher-pulse"></div>
+    <div class="chat-launcher-icon">🩺</div>
+    <div class="chat-launcher-label">
+      <span class="cl-top">EMERGENCY AI</span>
+      <span class="cl-bot">JeevanBot 24x7</span>
+    </div>
+    <div class="chat-unread-dot" id="chatUnreadDot"></div>
+  </div>
+
+  <div id="chatWidget" class="chat-window" style="display: none;">
+    <!-- Chat Header -->
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="bot-avatar-wrap">
+          <span class="bot-avatar-emoji">🩺</span>
+          <span class="online-indicator"></span>
+        </div>
+        <div>
+          <h4 class="chat-title">JeevanBot AI <span class="chat-ver-pill">LIVE 24x7</span></h4>
+          <p class="chat-desc">Emergency Blood Triage & Bangalore Hospital Assistant</p>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button class="chat-ctrl-btn" title="Clear Chat" onclick="clearChatHistory()">🗑️</button>
+        <button class="chat-ctrl-btn" title="Close" onclick="toggleChatWindow()">✕</button>
+      </div>
+    </div>
+
+    <!-- Emergency Protocol Alert Banner -->
+    <div class="chat-emergency-banner">
+      <span class="ceb-icon">🚨</span>
+      <div class="ceb-text">
+        <strong>Golden Hour Distress Hotline:</strong> Type patient requirement (e.g. <em>"Need 2 units O- at St Johns"</em>) or tap <strong>🚨 SOS</strong> below.
+      </div>
+    </div>
+
+    <!-- Quick Prompt Chips Carousel -->
+    <div class="chat-quick-chips">
+      <button class="quick-chip danger" onclick="sendQuickPrompt('I need blood urgently for an emergency patient!')">🚨 Urgent SOS Need</button>
+      <button class="quick-chip" onclick="sendQuickPrompt('Check live blood stock in Bangalore')">📊 Bangalore Live Stock</button>
+      <button class="quick-chip" onclick="sendQuickPrompt('Check O- stock in Bangalore hospitals')">🔍 Find O- Units</button>
+      <button class="quick-chip" onclick="sendQuickPrompt('Who can receive O- blood?')">🧪 Compatibility</button>
+      <button class="quick-chip" onclick="sendQuickPrompt('Can I donate blood today? What are the medical rules?')">⏳ 90-Day Rule</button>
+      <button class="quick-chip" onclick="sendQuickPrompt('Show emergency helplines in Bangalore')">📞 Hospital Helplines</button>
+    </div>
+
+    <!-- Messages Container -->
+    <div id="chatMessages" class="chat-messages-container">
+      <!-- Dynamic messages injected via JS -->
+    </div>
+
+    <!-- Chat Input Footer -->
+    <div class="chat-footer">
+      <button class="btn-chat-sos" title="Quick Emergency Distress Broadcast" onclick="triggerChatSOS()">
+        🚨 SOS
+      </button>
+      <form id="chatForm" class="chat-input-row" onsubmit="handleChatSubmit(event)">
+        <input type="text" id="chatInput" class="chat-input" placeholder="Type your query (e.g. 'Where is B+ available?')..." autocomplete="off">
+        <button type="submit" class="chat-send-btn" id="chatSendBtn">➔</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notification -->
+  <div id="toast" class="web-toast"></div>
+
+  <!-- Webpage Footer -->
+  <footer class="main-footer">
+    <div class="web-container footer-grid">
+      <div class="footer-col-brand">
+        <div class="footer-brand-title">
+          <span class="c-navy">Jeevan</span><span class="c-crimson">Dhara</span>
+        </div>
+        <p class="footer-desc">
+          A centralized digital platform designed to connect voluntary blood donors, accredited hospital blood banks, and critical patients in emergency distress.
+        </p>
+        <div class="academic-affiliation">
+          <strong>Department of Computer Science & Engineering (Data Science)</strong><br>
+          Semester 3 Capstone Project • Vemana Institute of Technology, Bangalore
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Core Modules</h4>
+        <ul class="footer-links">
+          <li><a href="#search-section">Slide 8 Search Engine</a></li>
+          <li><a href="#stock-section">Live Stock Matrix (ACID)</a></li>
+          <li><a href="#donors-section">Verified Donor Registry</a></li>
+          <li><a href="#emergency-section">Distress Broadcast Queue</a></li>
+          <li><a href="#clinical-tools">Transfusion Compatibility</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Hospital Network</h4>
+        <ul class="footer-links">
+          <li>Vemana Medical Center & Blood Bank</li>
+          <li>St. Johns Medical College Hospital</li>
+          <li>Victoria Hospital Blood Bank</li>
+          <li>Manipal Hospital Blood Bank</li>
+          <li><a href="javascript:void(0)" onclick="openHospitalModal()">Hospital Staff Login</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>System Specifications</h4>
+        <div class="specs-box">
+          <p><strong>Architecture:</strong> RESTful Client-Server</p>
+          <p><strong>Database:</strong> ACID Relational SQLite</p>
+          <p><strong>Security:</strong> OTP Phone Verification</p>
+          <p><strong>Companion:</strong> Android Native APK</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <div class="web-container fbb-flex">
+        <span>© 2026 JeevanDhara. Vemana Institute of Technology. All Rights Reserved.</span>
+        <span>Built with Open Web Standards • Zero Latency Donor Mobilization</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
