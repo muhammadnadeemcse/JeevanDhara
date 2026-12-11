@@ -597,97 +597,472 @@ app.post('/api/emergency/resolve/:id', (req, res) => {
 
 // -------------------------------------------------------------
 // MODULE 6: REAL-TIME EMERGENCY AI CHATBOT (JeevanBot 🩺)
+// Location-Aware Golden Hour Routing & Clinical Decision Engine
 // -------------------------------------------------------------
+
+// Bangalore Locality Geocoding Knowledge Base
+const BANGALORE_LOCALITIES = {
+  'koramangala': { name: 'Koramangala', lat: 12.9352, lng: 77.6245 },
+  'hsr': { name: 'HSR Layout', lat: 12.9121, lng: 77.6446 },
+  'hsr layout': { name: 'HSR Layout', lat: 12.9121, lng: 77.6446 },
+  'indiranagar': { name: 'Indiranagar', lat: 12.9784, lng: 77.6408 },
+  'btm': { name: 'BTM Layout', lat: 12.9166, lng: 77.6101 },
+  'btm layout': { name: 'BTM Layout', lat: 12.9166, lng: 77.6101 },
+  'jayanagar': { name: 'Jayanagar', lat: 12.9308, lng: 77.5838 },
+  'jp nagar': { name: 'JP Nagar', lat: 12.9073, lng: 77.5855 },
+  'whitefield': { name: 'Whitefield', lat: 12.9698, lng: 77.7500 },
+  'electronic city': { name: 'Electronic City', lat: 12.8452, lng: 77.6602 },
+  'ecity': { name: 'Electronic City', lat: 12.8452, lng: 77.6602 },
+  'malleshwaram': { name: 'Malleshwaram', lat: 13.0031, lng: 77.5643 },
+  'rajajinagar': { name: 'Rajajinagar', lat: 12.9915, lng: 77.5521 },
+  'hebbal': { name: 'Hebbal', lat: 13.0358, lng: 77.5970 },
+  'yelahanka': { name: 'Yelahanka', lat: 13.1007, lng: 77.5963 },
+  'marathahalli': { name: 'Marathahalli', lat: 12.9591, lng: 77.6974 },
+  'bellandur': { name: 'Bellandur', lat: 12.9304, lng: 77.6784 },
+  'sarjapur': { name: 'Sarjapur Road', lat: 12.9110, lng: 77.6800 },
+  'sarjapur road': { name: 'Sarjapur Road', lat: 12.9110, lng: 77.6800 },
+  'bannerghatta': { name: 'Bannerghatta Road', lat: 12.8948, lng: 77.5982 },
+  'bannerghatta road': { name: 'Bannerghatta Road', lat: 12.8948, lng: 77.5982 },
+  'shivajinagar': { name: 'Shivajinagar', lat: 12.9857, lng: 77.6057 },
+  'mg road': { name: 'MG Road', lat: 12.9744, lng: 77.6080 },
+  'brigade road': { name: 'Brigade Road', lat: 12.9730, lng: 77.6070 },
+  'majestic': { name: 'Majestic / Central Station', lat: 12.9767, lng: 77.5713 },
+  'city market': { name: 'City Market / KR Market', lat: 12.9650, lng: 77.5750 },
+  'banashankari': { name: 'Banashankari', lat: 12.9255, lng: 77.5468 },
+  'yeshwanthpur': { name: 'Yeshwanthpur', lat: 13.0238, lng: 77.5529 },
+  'domlur': { name: 'Domlur', lat: 12.9609, lng: 77.6387 },
+  'kalyan nagar': { name: 'Kalyan Nagar', lat: 13.0180, lng: 77.6420 },
+  'kammanahalli': { name: 'Kammanahalli', lat: 13.0090, lng: 77.6360 },
+  'kengeri': { name: 'Kengeri', lat: 12.9177, lng: 77.4838 },
+  'anekal': { name: 'Anekal', lat: 12.7107, lng: 77.6958 }
+};
+
+// Haversine formula for exact distance between two GPS coordinates (in km)
+function calculateHaversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371; // Earth radius in km
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return Math.round((R * c) * 10) / 10;
+}
+
+// Emergency ETA in Bangalore traffic (average speed ~24 km/h with ambulance siren)
+function estimateEmergencyETA(distanceKm) {
+  const avgSpeed = 24; // km/h
+  const travelMins = Math.ceil((distanceKm / avgSpeed) * 60);
+  return Math.max(3, travelMins + 3); // minimum 3 mins + 3 mins dispatch buffer
+}
+
 app.post('/api/chat', (req, res) => {
   try {
-    const { message, patientContext } = req.body;
+    const { message, location, context } = req.body;
     if (!message) {
       return res.status(400).json({ success: false, error: 'Message is required.' });
     }
 
     const text = message.trim().toLowerCase();
 
-    // 1. Detect Emergency / Urgent Need
-    const emergencyRegex = /(urgent|emergency|critical|immediate|dying|accident|icu|need blood|require blood|distress|save|help)/i;
-    const isEmergency = emergencyRegex.test(text);
+    // 1. EXTRACT REAL-TIME CUSTOMER LOCATION
+    let customerLat = null;
+    let customerLng = null;
+    let customerLocalityName = null;
 
-    // Detect Blood Group in message
+    // A. Direct GPS coordinates provided from browser Geolocation API
+    if (location && location.lat && location.lng) {
+      customerLat = Number(location.lat);
+      customerLng = Number(location.lng);
+      customerLocalityName = location.locality || 'Your Real-Time GPS Location';
+    }
+
+    // B. Detect locality mentioned in the text
+    if (!customerLat) {
+      for (const [key, loc] of Object.entries(BANGALORE_LOCALITIES)) {
+        const regex = new RegExp(`\\b${key}\\b`, 'i');
+        if (regex.test(text)) {
+          customerLat = loc.lat;
+          customerLng = loc.lng;
+          customerLocalityName = loc.name;
+          break;
+        }
+      }
+    }
+
+    // C. Default fallback to Bangalore Central Hub (Vemana IT Health Grid)
+    const isLocationExplicit = Boolean(customerLat);
+    if (!customerLat) {
+      customerLat = 12.9345;
+      customerLng = 77.6250;
+      customerLocalityName = 'Bangalore Hub (Koramangala default)';
+    }
+
+    // 2. EXTRACT BLOOD GROUP & UNITS
     const bgMatch = message.match(/(AB\+|AB-|A\+|A-|B\+|B-|O\+|O-)/i);
     const requestedGroup = bgMatch ? bgMatch[1].toUpperCase() : null;
 
-    // Detect units
     const unitMatch = text.match(/(\d+)\s*(unit|units|bottle|bottles|packet|packets)?/);
     const unitsRequested = unitMatch ? parseInt(unitMatch[1]) : 2;
 
-    // SCENARIO 1: EMERGENCY DISTRESS INQUIRY
-    if (isEmergency || (requestedGroup && (text.includes('need') || text.includes('want') || text.includes('find')))) {
+    // 3. EXTRACT INTENT / DOMAIN
+    const isEmergency = /(urgent|emergency|critical|immediate|dying|accident|icu|need blood|require blood|distress|save life|fastest|quickest|shortest|asap)/i.test(text);
+    const isProximityQuery = /(nearest|closest|around me|near me|from my location|shortest distance|where is the closest|how far)/i.test(text);
+    const isStockQuery = /(stock|available|availability|how many units|inventory|how much)/i.test(text);
+    const isCompatibilityQuery = /(compatib|who can receive|who can donate|universal donor|universal recipient|can i give to)/i.test(text);
+    const isEligibilityQuery = /(eligib|interval|how often|tattoo|alcohol|beer|weight|hemoglobin|age|medicine|aspirin|antibiotic|diabetes|bp|blood pressure|pregnant)/i.test(text);
+    const isRareBloodQuery = /(bombay|hh blood|rh-null|golden blood|rare blood)/i.test(text);
+    const isClinicalProcessQuery = /(crossmatch|uncrossmatched|platelet|apheresis|shelf life|storage temperature|prbc|plasma|ffp)/i.test(text);
+    const isGovtSchemeQuery = /(scheme|government|govt|eraktkosh|e-raktkosh|nbtc|ksbtc|casual leave|leave|ayushman|arogya|credit card|paid donor|processing fee|certificate)/i.test(text);
+    const isProcessDemoQuery = /(process|step by step|how does.*donation.*work|how long does.*donat|what happens when i donate|450 ml|phlebotomy|refreshment)/i.test(text);
+    const isMythCareQuery = /(myth|weakness|immunity|before donating|after donating|iron food|ragi|fasting|empty stomach)/i.test(text);
+    const isHelplineQuery = /(helpline|phone number|contact number|hotline|ambulance|call)/i.test(text);
+
+    // =========================================================================
+    // QUERY TYPE 1: LOCATION-BASED EMERGENCY ROUTING & SHORTEST TRANSIT TIME
+    // "Easiest availability in the shortest time for customer by knowing real-time location"
+    // =========================================================================
+    if (isEmergency || (requestedGroup && (text.includes('need') || text.includes('where') || text.includes('get') || isProximityQuery))) {
       const targetGroup = requestedGroup || 'O-';
 
-      // Query real-time hospital stocks across Bangalore
-      const availableHospitals = db.prepare(`
-        SELECT h.name, h.phone, h.city, h.address, s.units
-        FROM tbl_blood_stock s
-        JOIN tbl_hospitals h ON s.hospital_id = h.id
-        WHERE s.blood_group = ? AND s.units > 0
-        ORDER BY s.units DESC
+      // Fetch all 8 Bangalore hospitals with current live inventory for target group
+      const hospitals = db.prepare(`
+        SELECT h.id, h.name, h.phone, h.city, h.address, h.lat, h.lng,
+               COALESCE(s.units, 0) as units, s.last_updated
+        FROM tbl_hospitals h
+        LEFT JOIN tbl_blood_stock s ON h.id = s.hospital_id AND s.blood_group = ?
       `).all(targetGroup);
 
-      // Query verified voluntary donors
-      const compatGroups = BLOOD_COMPATIBILITY[targetGroup] || [targetGroup];
-      const placeholders = compatGroups.map(() => '?').join(',');
-      const availableDonors = db.prepare(`
-        SELECT name, phone, blood_group, city
-        FROM tbl_donors
-        WHERE is_verified = 1 AND is_available = 1 AND blood_group IN (${placeholders})
-        LIMIT 4
-      `).all(...compatGroups);
+      // Compute exact distance and emergency ETA for each hospital
+      const scoredHospitals = hospitals.map(h => {
+        const distKm = calculateHaversineKm(customerLat, customerLng, h.lat, h.lng);
+        const etaMins = estimateEmergencyETA(distKm);
+        const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${customerLat},${customerLng}&destination=${h.lat},${h.lng}&travelmode=driving`;
+        return {
+          ...h,
+          distanceKm: distKm,
+          etaMins: etaMins,
+          mapsUrl: mapsUrl,
+          hasStock: h.units > 0
+        };
+      });
 
-      let replyText = '';
-      if (availableHospitals.length > 0) {
-        replyText = `🚨 **EMERGENCY ASSISTANCE ACTIVATED**: Found **${availableHospitals.length} hospital blood banks** in Bangalore with available **${targetGroup}** units right now! Call the top hospital desks directly below or trigger an instant SOS broadcast.`;
+      // Sort: First by hasStock (we need available blood!), then by shortest transit time
+      scoredHospitals.sort((a, b) => {
+        if (a.hasStock && !b.hasStock) return -1;
+        if (!a.hasStock && b.hasStock) return 1;
+        return a.etaMins - b.etaMins;
+      });
+
+      const bestHospital = scoredHospitals[0];
+      const backupHospitals = scoredHospitals.slice(1, 4);
+
+      let replyMarkdown = '';
+
+      if (bestHospital && bestHospital.hasStock) {
+        replyMarkdown = `🚨 **GOLDEN HOUR EMERGENCY ROUTE (Optimal Life-Saving Match)**:\n\n` +
+          `📍 **Your Real-Time Location:** *${customerLocalityName}*\n` +
+          `🩸 **Required Group:** **${targetGroup}** (${unitsRequested} units)\n\n` +
+          `⚡ **FASTEST & EASIEST AVAILABILITY:**\n` +
+          `🏥 **${bestHospital.name}**\n` +
+          `• **Estimated Emergency ETA:** ⏱️ **${bestHospital.etaMins} minutes** (${bestHospital.distanceKm} km away)\n` +
+          `• **Available In Stock:** 🩸 **${bestHospital.units} Units of ${targetGroup}**\n` +
+          `• **Address:** ${bestHospital.address}\n` +
+          `• **Direct 24x7 Desk:** 📞 ${bestHospital.phone}\n\n` +
+          `Tap **"🗺️ Start Emergency Navigation"** below to launch turn-by-turn Google Maps routing immediately.`;
       } else {
-        replyText = `⚠️ **CRITICAL ALERT**: Currently, direct hospital units for **${targetGroup}** are exhausted. However, our Slide 8 engine mobilized **${availableDonors.length} verified voluntary donors** with compatible blood groups ready for emergency phone calls.`;
+        // Slide 8 Routing: Hospital stock exhausted, mobilize verified donors by proximity!
+        const compatGroups = BLOOD_COMPATIBILITY[targetGroup] || [targetGroup];
+        const placeholders = compatGroups.map(() => '?').join(',');
+        const donors = db.prepare(`
+          SELECT id, name, phone, blood_group, city, address, lat, lng
+          FROM tbl_donors
+          WHERE is_verified = 1 AND is_available = 1 AND blood_group IN (${placeholders})
+        `).all(...compatGroups);
+
+        const scoredDonors = donors.map(d => {
+          const distKm = calculateHaversineKm(customerLat, customerLng, d.lat || 12.93, d.lng || 77.62);
+          const etaMins = estimateEmergencyETA(distKm) + 10; // donor mobilization buffer
+          return { ...d, distanceKm: distKm, etaMins: etaMins };
+        }).sort((a, b) => a.distanceKm - b.distanceKm);
+
+        replyMarkdown = `⚠️ **CRITICAL HOSPITAL STOCK ALERT**: Direct hospital units for **${targetGroup}** are currently exhausted across immediate nearby centers.\n\n` +
+          `📍 **Your Location:** *${customerLocalityName}*\n\n` +
+          `🛡️ **Slide 8 Algorithmic Routing Mobilized**: Found **${scoredDonors.length} verified voluntary donors** with compatible blood groups in your proximity:\n` +
+          `• **Closest Donor:** ${scoredDonors[0] ? `${scoredDonors[0].name} (${scoredDonors[0].blood_group}) • ${scoredDonors[0].distanceKm} km away (~${scoredDonors[0].etaMins} mins)` : 'Broadcasting network alert'}\n\n` +
+          `Tap **"🚨 Broadcast Priority Distress SOS"** below to dispatch SMS alerts to all nearby donors immediately.`;
       }
 
       return res.json({
         success: true,
-        type: 'emergency',
-        reply: replyText,
-        isEmergency: true,
-        bloodGroup: targetGroup,
-        unitsRequested: unitsRequested,
-        hospitals: availableHospitals.slice(0, 4),
-        donors: availableDonors,
+        type: 'emergency_routing',
+        reply: replyMarkdown,
+        targetGroup: targetGroup,
+        customerLocation: { name: customerLocalityName, lat: customerLat, lng: customerLng, isExplicit: isLocationExplicit },
+        optimalHospital: bestHospital,
+        hospitals: scoredHospitals.slice(0, 4),
         suggestedActions: [
-          { label: `🚨 Broadcast SOS for ${targetGroup}`, action: 'TRIGGER_SOS', payload: { bloodGroup: targetGroup, units: unitsRequested } },
-          { label: '📞 Call 24x7 Helpline (+91 80 2553 5151)', action: 'CALL_HOTLINE', payload: '+918025535151' },
-          { label: '🔍 View Live Stock Matrix', action: 'NAVIGATE', payload: 'stock-section' }
+          { label: `🗺️ Start Emergency Navigation (${bestHospital.etaMins} mins)`, action: 'OPEN_MAPS', payload: bestHospital.mapsUrl },
+          { label: `📞 Call Desk (${bestHospital.phone})`, action: 'CALL_HOTLINE', payload: bestHospital.phone },
+          { label: `🚨 Broadcast SOS for ${targetGroup}`, action: 'TRIGGER_SOS', payload: { bloodGroup: targetGroup, units: unitsRequested } }
         ]
       });
     }
 
-    // SCENARIO 2: LIVE STOCK / INVENTORY LOOKUP
-    if (text.includes('stock') || text.includes('available') || text.includes('inventory') || text.includes('how many units') || text.includes('where can i find')) {
+    // =========================================================================
+    // QUERY TYPE 2: PROXIMITY & NEAREST BLOOD BANK LOOKUP
+    // "Where is the nearest blood bank to me right now?"
+    // =========================================================================
+    if (isProximityQuery) {
+      const hospitals = db.prepare(`
+        SELECT h.id, h.name, h.phone, h.city, h.address, h.lat, h.lng,
+               COALESCE(SUM(s.units), 0) as total_units
+        FROM tbl_hospitals h
+        LEFT JOIN tbl_blood_stock s ON h.id = s.hospital_id
+        GROUP BY h.id
+      `).all();
+
+      const proximityList = hospitals.map(h => {
+        const distKm = calculateHaversineKm(customerLat, customerLng, h.lat, h.lng);
+        const etaMins = estimateEmergencyETA(distKm);
+        const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${customerLat},${customerLng}&destination=${h.lat},${h.lng}&travelmode=driving`;
+        return { ...h, distanceKm: distKm, etaMins: etaMins, mapsUrl };
+      }).sort((a, b) => a.distanceKm - b.distanceKm);
+
+      const nearest = proximityList[0];
+
+      return res.json({
+        success: true,
+        type: 'nearest_centers',
+        reply: `📍 **Nearest Blood Banks Relative to:** *${customerLocalityName}*\n\n` +
+          `🥇 **1. ${nearest.name}**\n` +
+          `• **Distance:** **${nearest.distanceKm} km** (⏱️ ~${nearest.etaMins} mins)\n` +
+          `• **Total Available Units:** ${nearest.total_units} units\n` +
+          `• **Direct Contact:** ${nearest.phone}\n\n` +
+          `🥈 **2. ${proximityList[1].name}** — ${proximityList[1].distanceKm} km (~${proximityList[1].etaMins} mins)\n` +
+          `🥉 **3. ${proximityList[2].name}** — ${proximityList[2].distanceKm} km (~${proximityList[2].etaMins} mins)\n\n` +
+          `Which blood group do you need to check specific availability for?`,
+        hospitals: proximityList.slice(0, 4),
+        suggestedActions: [
+          { label: `🗺️ Navigate to ${nearest.name.split(' ')[0]}`, action: 'OPEN_MAPS', payload: nearest.mapsUrl },
+          { label: '🔍 Check O- Availability', action: 'ASK', payload: 'Where is O- available closest to me?' },
+          { label: '🔍 Check O+ Availability', action: 'ASK', payload: 'Where is O+ available closest to me?' }
+        ]
+      });
+    }
+
+    // =========================================================================
+    // QUERY TYPE 3: ADVANCED HEMATOLOGY & RARE BLOOD TYPES
+    // (Bombay Blood Group, Rh-Null, etc.)
+    // =========================================================================
+    if (isRareBloodQuery) {
+      if (text.includes('bombay') || text.includes('hh')) {
+        return res.json({
+          success: true,
+          type: 'rare_blood_bombay',
+          reply: `🧬 **Bombay Blood Group (hh Phenotype) Clinical Protocol**:\n\n` +
+            `• **Hematological Definition**: Discovered in 1952 in Bombay (Mumbai) by Dr. Y.M. Bhende. Individuals lack the fundamental **H gene**, meaning they cannot produce the precursor H antigen on red blood cells.\n` +
+            `• **Why Standard Transfusions are Fatal**: Routine tests mistakenly classify Bombay blood as **O-**, but Bombay individuals carry potent **anti-H IgM/IgG antibodies**. Transfusing standard O-, A, B, or AB blood triggers immediate, catastrophic acute hemolytic transfusion reaction.\n` +
+            `• **Only Compatible Donor**: A Bombay patient can **ONLY** receive red cells from another confirmed Bombay (hh) individual!\n` +
+            `• **Prevalence in India**: ~1 in 10,000 individuals (higher than the global 1 in a million).\n` +
+            `• **JeevanDhara Protocol**: In a verified Bombay blood emergency, our system bypasses local hospital reserves and interfaces directly with the Karnataka State Blood Transfusion Council (KSBTC) and National Rare Donor Registry for liquid or cryopreserved frozen deglycerolized units.`,
+          suggestedActions: [
+            { label: '🚨 Raise Emergency Rare Blood Alert', action: 'TRIGGER_SOS', payload: { bloodGroup: 'O-', units: 1 } },
+            { label: '📞 Contact KSBTC Central Desk', action: 'CALL_HOTLINE', payload: '+918025535151' }
+          ]
+        });
+      }
+
+      if (text.includes('rh-null') || text.includes('golden')) {
+        return res.json({
+          success: true,
+          type: 'rare_blood_rhnull',
+          reply: `✨ **Rh-Null ("Golden Blood") Clinical Brief**:\n\n` +
+            `• **Definition**: Individuals with Rh-null completely lack all 61 antigens in the Rh blood group system (no D, C, c, E, or e antigens).\n` +
+            `• **Global Rarity**: Fewer than 50 documented individuals exist globally.\n` +
+            `• **Clinical Significance**: While Rh-null red cells can theoretically be donated to anyone with ultra-rare Rh antibodies (making it the "Golden Donor"), Rh-null patients can strictly **ONLY receive Rh-null blood**.\n` +
+            `• **Management**: Patients typically participate in autologous pre-donation or international rare blood registries.`,
+          suggestedActions: [
+            { label: '🧪 Transfusion Compatibility Guide', action: 'NAVIGATE', payload: 'clinical-tools' },
+            { label: '📞 Bangalore Blood Bank Helplines', action: 'ASK', payload: 'Show emergency helplines in Bangalore' }
+          ]
+        });
+      }
+    }
+
+    // =========================================================================
+    // QUERY TYPE 4: CLINICAL PROCESSES, CROSSMATCHING & COMPONENT STORAGE
+    // =========================================================================
+    if (isClinicalProcessQuery) {
+      if (text.includes('crossmatch') || text.includes('uncrossmatched')) {
+        return res.json({
+          success: true,
+          type: 'crossmatching_protocol',
+          reply: `⏱️ **Emergency Crossmatching vs. Uncrossmatched Blood Protocols**:\n\n` +
+            `1. **Standard Full Crossmatch (30–45 mins)**: Patient serum is incubated with donor red cells (antiglobulin phase). Highly recommended to prevent delayed hemolytic reactions.\n` +
+            `2. **Immediate-Spin Crossmatch (5–10 mins)**: Detects ABO incompatibility only; used when urgent.\n` +
+            `3. **Emergency Uncrossmatched Blood Protocol (<3 mins)**:\n` +
+            `   • In life-threatening hemorrhagic shock (loss of >30% blood volume):\n` +
+            `   • **Females of childbearing potential (<50 yrs)**: Strictly **O Negative (O-)** to avoid RhD sensitization and future fetal hemolytic disease.\n` +
+            `   • **Adult males & post-menopausal females**: **O Positive (O+)** is clinically authorized by attending trauma surgeons when O- stocks are scarce.\n` +
+            `   • Blood sample must be drawn *before* transfusion begins for concurrent lab crossmatching!`,
+          suggestedActions: [
+            { label: '🔍 Find Nearest O- Units', action: 'ASK', payload: 'Where is O- available closest to me?' },
+            { label: '🚨 Raise Emergency SOS', action: 'NAVIGATE', payload: 'emergency-section' }
+          ]
+        });
+      }
+
+      if (text.includes('platelet') || text.includes('apheresis') || text.includes('shelf life') || text.includes('storage') || text.includes('temperature')) {
+        return res.json({
+          success: true,
+          type: 'blood_components_storage',
+          reply: `🌡️ **Blood Component Storage & Clinical Shelf Life Matrix**:\n\n` +
+            `• **Packed Red Blood Cells (PRBC)**:\n` +
+            `  - Temperature: **2°C to 6°C**\n` +
+            `  - Shelf Life: **35 to 42 days** (with CPDA-1/SAGM anticoagulant)\n\n` +
+            `• **Platelets (Single Donor Apheresis SDP / Random Donor RDP)**:\n` +
+            `  - Temperature: **20°C to 24°C** with **continuous gentle agitation**\n` +
+            `  - Shelf Life: **Strictly 5 days** (highest risk of bacterial proliferation)\n\n` +
+            `• **Fresh Frozen Plasma (FFP)**:\n` +
+            `  - Temperature: **-18°C or colder**\n` +
+            `  - Shelf Life: **1 year** (must be transfused within 24 hours of thawing)\n\n` +
+            `• **Cryoprecipitate (Factor VIII & Fibrinogen)**:\n` +
+            `  - Temperature: **-18°C or colder**\n` +
+            `  - Shelf Life: **1 year** (transfuse within 6 hours of thawing for factor retention).`,
+          suggestedActions: [
+            { label: '📊 View Bangalore Hospital Inventory', action: 'NAVIGATE', payload: 'stock-section' },
+            { label: '⏳ Check 90-Day Calculator', action: 'NAVIGATE', payload: 'clinical-tools' }
+          ]
+        });
+      }
+    }
+
+    // =========================================================================
+    // QUERY TYPE 5: COMPREHENSIVE DONOR ELIGIBILITY & MEDICATIONS
+    // =========================================================================
+    if (isEligibilityQuery) {
+      let specificNotice = '';
+      if (text.includes('alcohol') || text.includes('beer')) {
+        specificNotice = `🍻 **Alcohol Notice**: You must wait a minimum of **24 hours** after your last alcoholic drink before donating, to ensure you are fully hydrated and metabolically stable.\n\n`;
+      } else if (text.includes('tattoo') || text.includes('piercing')) {
+        specificNotice = `🖋️ **Tattoo / Piercing Notice**: You must wait **6 months** following any tattoo, body piercing, or acupuncture procedure to eliminate the window period for Hepatitis B, Hepatitis C, and HIV transmission.\n\n`;
+      } else if (text.includes('aspirin') || text.includes('medicine') || text.includes('antibiotic')) {
+        specificNotice = `💊 **Medication Guidelines**:\n• **Aspirin / NSAIDs**: Wait **48 hours** for platelet donation (ok for whole blood).\n• **Antibiotics**: Wait **48–72 hours** after completing the full antibiotic course and ensuring total resolution of symptoms.\n• **Blood Pressure**: Acceptable if systolic is 100–140 mmHg and diastolic is 60–90 mmHg on maintenance drugs.\n\n`;
+      } else if (text.includes('period') || text.includes('menstrua') || text.includes('pregnant')) {
+        specificNotice = `🤰 **Women's Health Criteria**:\n• **Pregnancy & Lactation**: Defer during pregnancy and for 6 months after delivery or cessation of breastfeeding.\n• **Menstruation**: Routine menstruation is NOT a contraindication if hemoglobin is ≥ 12.5 g/dL and you feel energetic.\n\n`;
+      }
+
+      return res.json({
+        success: true,
+        type: 'eligibility_detailed',
+        reply: `${specificNotice}🩸 **Complete Clinical Eligibility Guidelines (National Standards)**:\n\n` +
+          `1. **Recovery Interval**: Minimum **90 days (12 weeks)** for whole blood to allow full regeneration of iron and hemoglobin.\n` +
+          `2. **Age & Weight**: Age **18–65 years**; Weight **≥ 45 kg**.\n` +
+          `3. **Hemoglobin**: Must test **≥ 12.5 g/dL** at the donor station.\n` +
+          `4. **Vital Signs**: Pulse 60–100 bpm; Normal body temperature.\n` +
+          `5. **Pre-Donation Meal**: Eat a wholesome meal and drink 500ml water 1–2 hours prior. Never donate fasting!`,
+        suggestedActions: [
+          { label: '⏳ Check 90-Day Calculator', action: 'NAVIGATE', payload: 'clinical-tools' },
+          { label: '🙋 Register as Voluntary Donor', action: 'NAVIGATE', payload: 'donors-section' }
+        ]
+      });
+    }
+
+    // =========================================================================
+    // QUERY TYPE 5B: GOVERNMENT SCHEMES & DONOR ENTITLEMENTS
+    // =========================================================================
+    if (isGovtSchemeQuery) {
+      return res.json({
+        success: true,
+        type: 'govt_schemes',
+        reply: `🏛️ **Government Schemes & Legal Rights for Blood Donors (India & Karnataka)**:\n\n` +
+          `1. **e-RaktKosh (MoHFW, Govt. of India)**: National blood bank portal tracking live stock & barcoded safety across India.\n` +
+          `2. **KSBTC Voluntary Donor Credit Card**: Valid for 12 months—allows verified donors and immediate family priority blood access without replacement-donor pressure.\n` +
+          `3. **Special Casual Leave (DoPT / Karnataka CSR)**: Central & Karnataka Govt. employees get **1 Day Paid Special Casual Leave** on donation day upon submitting the certificate.\n` +
+          `4. **Ayushman Bharat — Arogya Karnataka**: Cashless coverage for transfusion & blood components for eligible BPL/ArK families.\n` +
+          `5. **NBTC Zero-Profit Mandate**: Human blood cannot be sold for profit; banks only recover capped screening costs.`,
+        suggestedActions: [
+          { label: '🏛️ Explore All Govt. Schemes', action: 'NAVIGATE', payload: 'govt-schemes' },
+          { label: '🙋 Register as Verified Donor', action: 'NAVIGATE', payload: 'donors-section' }
+        ]
+      });
+    }
+
+    // =========================================================================
+    // QUERY TYPE 5C: STEP-BY-STEP BLOOD DONATION PROCESS DEMO
+    // =========================================================================
+    if (isProcessDemoQuery) {
+      return res.json({
+        success: true,
+        type: 'donation_process_demo',
+        reply: `🩸 **5-Stage Clinical Blood Donation Walkthrough (~35–45 mins total)**:\n\n` +
+          `• **Stage 1 (5 mins)**: Digital registration, medical questionnaire & 6-digit OTP verification.\n` +
+          `• **Stage 2 (5 mins)**: Hemoglobin test (≥ 12.5 g/dL), BP (100–140/60–90 mmHg), pulse & weight check.\n` +
+          `• **Stage 3 (8–10 mins)**: Sterile single-use needle phlebotomy (350 ml or 450 ml).\n` +
+          `• **Stage 4 (15 mins)**: Rest, juice/glucose refreshments & KSBTC Donor Credit Card issuance.\n` +
+          `• **Stage 5 (Lab)**: Unit centrifuged into **PRBC, Plasma & Platelets**—**1 donation saves 3 lives!**`,
+        suggestedActions: [
+          { label: '🩸 Launch Interactive Process Demo', action: 'NAVIGATE', payload: 'donation-demo' },
+          { label: '⏳ Check 90-Day Eligibility', action: 'NAVIGATE', payload: 'clinical-tools' }
+        ]
+      });
+    }
+
+    // =========================================================================
+    // QUERY TYPE 5D: MYTHS VS FACTS & PRE/POST CARE
+    // =========================================================================
+    if (isMythCareQuery) {
+      return res.json({
+        success: true,
+        type: 'donor_myths_care',
+        reply: `ℹ️ **Clinical Facts & Pre/Post-Donation Care**:\n\n` +
+          `• **No Weakness / Immunity Loss**: Plasma volume recovers within 24–48 hours; immunity is unaffected.\n` +
+          `• **Zero Infection Risk**: Sterile single-use factory-sealed kits are used once and destroyed.\n` +
+          `• **Before Donating**: Drink 500 ml water and eat a balanced low-fat meal 1–2 hours prior (never fasting!).\n` +
+          `• **After Donating**: Rest 15 mins, avoid heavy lifting for 24h, and eat iron-rich foods (ragi, spinach, dates, jaggery + citrus Vitamin C).`,
+        suggestedActions: [
+          { label: 'ℹ️ Open Donor Knowledge Hub', action: 'NAVIGATE', payload: 'donor-info' },
+          { label: '🩸 View Donation Demo', action: 'NAVIGATE', payload: 'donation-demo' }
+        ]
+      });
+    }
+
+    // =========================================================================
+    // QUERY TYPE 6: LIVE STOCK MATRIX & INVENTORY QUERIES
+    // =========================================================================
+    if (isStockQuery) {
       if (requestedGroup) {
         const stocks = db.prepare(`
-          SELECT h.name, h.phone, h.address, s.units
+          SELECT h.name, h.phone, h.city, h.address, h.lat, h.lng, s.units
           FROM tbl_blood_stock s
           JOIN tbl_hospitals h ON s.hospital_id = h.id
           WHERE s.blood_group = ?
           ORDER BY s.units DESC
         `).all(requestedGroup);
 
-        const total = stocks.reduce((acc, r) => acc + r.units, 0);
+        const totalUnits = stocks.reduce((acc, r) => acc + r.units, 0);
+
+        // Calculate distance from user location
+        const enriched = stocks.map(h => {
+          const distKm = calculateHaversineKm(customerLat, customerLng, h.lat, h.lng);
+          const etaMins = estimateEmergencyETA(distKm);
+          return { ...h, distanceKm: distKm, etaMins: etaMins };
+        }).sort((a, b) => a.distanceKm - b.distanceKm);
 
         return res.json({
           success: true,
-          type: 'stock_query',
-          reply: `📊 **Live Bangalore Stock for ${requestedGroup}**: A total of **${total} units** are currently available across accredited hospital blood banks in Bangalore.`,
-          bloodGroup: requestedGroup,
-          hospitals: stocks,
+          type: 'stock_lookup',
+          reply: `📊 **Live Bangalore Stock for ${requestedGroup}** (Relative to *${customerLocalityName}*):\n\n` +
+            `Total Available Across City: **${totalUnits} units**\n\n` +
+            `• **Closest with Stock:** **${enriched[0].name}** — ${enriched[0].distanceKm} km (⏱️ ~${enriched[0].etaMins} mins, **${enriched[0].units} units**)\n` +
+            `• **Second Closest:** **${enriched[1].name}** — ${enriched[1].distanceKm} km (⏱️ ~${enriched[1].etaMins} mins, **${enriched[1].units} units**)\n` +
+            `• **Largest Reserve:** **${stocks[0].name}** (${stocks[0].units} units)`,
+          hospitals: enriched.slice(0, 4),
           suggestedActions: [
+            { label: `📞 Call Nearest Desk (${enriched[0].phone})`, action: 'CALL_HOTLINE', payload: enriched[0].phone },
             { label: '📊 View Full Stock Matrix', action: 'NAVIGATE', payload: 'stock-section' },
-            { label: '🧪 Check Compatibility', action: 'ASK', payload: `Who can receive ${requestedGroup}?` }
+            { label: `🧪 Who can receive ${requestedGroup}?`, action: 'ASK', payload: `Who can receive ${requestedGroup}?` }
           ]
         });
       } else {
@@ -702,135 +1077,62 @@ app.post('/api/chat', (req, res) => {
         return res.json({
           success: true,
           type: 'stock_overview',
-          reply: `📊 **Real-Time Bangalore Blood Bank Inventory Summary**:\n\n${summaryText}\n\nOur system automatically tracks and updates blood units as transfusions and donations occur across Bangalore hospitals.`,
+          reply: `📊 **Real-Time Bangalore Blood Bank Inventory Summary**:\n\n${summaryText}\n\nOur system updates dynamically every few seconds as transfusions and donations occur across Bangalore hospitals. Share your location or blood group for door-to-door transit time estimates!`,
           suggestedActions: [
-            { label: '🔍 Check O- Stock', action: 'ASK', payload: 'Check O- stock' },
-            { label: '🔍 Check O+ Stock', action: 'ASK', payload: 'Check O+ stock' },
+            { label: '🔍 Check O- Stock & Shortest Route', action: 'ASK', payload: 'Where is O- available closest to me?' },
+            { label: '🔍 Check O+ Stock & Shortest Route', action: 'ASK', payload: 'Where is O+ available closest to me?' },
             { label: '📊 View Full Hospital Ledger', action: 'NAVIGATE', payload: 'stock-section' }
           ]
         });
       }
     }
 
-    // SCENARIO 3: BLOOD COMPATIBILITY QUESTIONS
-    if (text.includes('compatib') || text.includes('who can receive') || text.includes('who can donate') || text.includes('can i donate to') || text.includes('universal')) {
-      if (text.includes('universal donor')) {
-        return res.json({
-          success: true,
-          type: 'compatibility',
-          reply: `⭐ **Universal Red Blood Cell Donor is O Negative (O-)**: Because O- red blood cells lack A, B, and Rh antigens, they can be safely transfused to patients of ANY blood type (A+, A-, B+, B-, AB+, AB-, O+, O-) during life-threatening golden-hour emergencies!`,
-          suggestedActions: [
-            { label: '🔍 Check O- Stock in Bangalore', action: 'ASK', payload: 'Check O- stock' },
-            { label: '🧪 Interactive Compatibility Suite', action: 'NAVIGATE', payload: 'clinical-tools' }
-          ]
-        });
-      }
-
-      if (text.includes('universal recipient')) {
-        return res.json({
-          success: true,
-          type: 'compatibility',
-          reply: `⭐ **Universal Red Blood Cell Recipient is AB Positive (AB+)**: Patients with AB+ blood have A, B, and Rh antigens, meaning their immune system can safely receive red blood cells of ANY blood type without acute hemolytic reactions!`,
-          suggestedActions: [
-            { label: '🔍 Check AB+ Stock in Bangalore', action: 'ASK', payload: 'Check AB+ stock' },
-            { label: '🧪 Interactive Compatibility Suite', action: 'NAVIGATE', payload: 'clinical-tools' }
-          ]
-        });
-      }
-
-      if (requestedGroup) {
-        const canDonateTo = DONATE_TO_MAP[requestedGroup] || [requestedGroup];
-        const canReceiveFrom = BLOOD_COMPATIBILITY[requestedGroup] || [requestedGroup];
-
-        return res.json({
-          success: true,
-          type: 'compatibility',
-          reply: `🧪 **Compatibility Profile for ${requestedGroup}**:\n\n` +
-                 `• **Can Safely Donate To:** ${canDonateTo.join(', ')}\n` +
-                 `• **Can Safely Receive From:** ${canReceiveFrom.join(', ')}\n\n` +
-                 `Always verify with the hospital blood bank for pre-transfusion crossmatching.`,
-          suggestedActions: [
-            { label: '🧪 Open Visual Compatibility Matrix', action: 'NAVIGATE', payload: 'clinical-tools' },
-            { label: `🔍 Find ${requestedGroup} Units`, action: 'ASK', payload: `Check ${requestedGroup} stock` }
-          ]
-        });
-      }
+    // =========================================================================
+    // QUERY TYPE 7: BANGALORE 24x7 BLOOD BANK HELPLINES
+    // =========================================================================
+    if (isHelplineQuery) {
+      const hospitals = db.prepare('SELECT name, phone, city, address, lat, lng FROM tbl_hospitals').all();
+      const sortedHospitals = hospitals.map(h => {
+        const distKm = calculateHaversineKm(customerLat, customerLng, h.lat, h.lng);
+        const etaMins = estimateEmergencyETA(distKm);
+        return { ...h, distanceKm: distKm, etaMins: etaMins };
+      }).sort((a, b) => a.distanceKm - b.distanceKm);
 
       return res.json({
         success: true,
-        type: 'compatibility',
-        reply: `🧪 Blood compatibility depends on ABO and Rh antigens on red blood cells:\n\n` +
-               `• **O-**: Universal Donor (can give to all)\n` +
-               `• **AB+**: Universal Recipient (can receive from all)\n` +
-               `• **Rh Positive (+)** can only donate to other positive types.\n` +
-               `• **Rh Negative (-)** can donate to both positive and negative types.\n\n` +
-               `Which blood group would you like to check?`,
+        type: 'helplines_directory',
+        reply: `📞 **Bangalore 24x7 Emergency Blood Bank Hotlines** (Sorted by Proximity to *${customerLocalityName}*):\n\n` +
+          `• **1. ${sortedHospitals[0].name}**: ${sortedHospitals[0].phone} (${sortedHospitals[0].distanceKm} km, ~${sortedHospitals[0].etaMins} mins)\n` +
+          `• **2. ${sortedHospitals[1].name}**: ${sortedHospitals[1].phone} (${sortedHospitals[1].distanceKm} km, ~${sortedHospitals[1].etaMins} mins)\n` +
+          `• **3. ${sortedHospitals[2].name}**: ${sortedHospitals[2].phone} (${sortedHospitals[2].distanceKm} km, ~${sortedHospitals[2].etaMins} mins)\n` +
+          `• **4. Vemana Health Grid Central Helpline**: +91 80 2553 5151\n\n` +
+          `All hotlines are staffed 24 hours for emergency ambulance dispatch.`,
         suggestedActions: [
-          { label: 'Check O+ Compatibility', action: 'ASK', payload: 'Who can receive O+?' },
-          { label: 'Check O- Compatibility', action: 'ASK', payload: 'Who can receive O-?' },
-          { label: 'Check AB+ Compatibility', action: 'ASK', payload: 'Who can receive AB+?' }
+          { label: `📞 Call Closest Desk (${sortedHospitals[0].phone})`, action: 'CALL_HOTLINE', payload: sortedHospitals[0].phone },
+          { label: '🚨 Raise Emergency SOS Broadcast', action: 'NAVIGATE', payload: 'emergency-section' }
         ]
       });
     }
 
-    // SCENARIO 4: DONATION ELIGIBILITY & SAFETY INTERVAL
-    if (text.includes('eligib') || text.includes('interval') || text.includes('how often') || text.includes('tattoo') || text.includes('alcohol') || text.includes('weight') || text.includes('hemoglobin') || text.includes('can i donate')) {
-      return res.json({
-        success: true,
-        type: 'eligibility',
-        reply: `🩸 **Whole Blood Donation Medical Criteria (Clinical Standards)**:\n\n` +
-               `1. **Recovery Interval**: Minimum **90 days (12 weeks)** between whole blood donations to ensure iron stores and hemoglobin regenerate.\n` +
-               `2. **Age & Weight**: Age 18–65 years; Minimum weight **45 kg** (50 kg for double red cells).\n` +
-               `3. **Hemoglobin**: Must be ≥ **12.5 g/dL**.\n` +
-               `4. **Alcohol**: Avoid alcohol consumption for **24 hours** prior to donation.\n` +
-               `5. **Tattoos / Piercings**: Must wait **6 months** after any tattoo or piercing procedure.\n` +
-               `6. **Meals**: Eat a healthy meal and drink 500ml water 1-2 hours before donating. Never donate on an empty stomach!`,
-        suggestedActions: [
-          { label: '⏳ Check 90-Day Calculator', action: 'NAVIGATE', payload: 'clinical-tools' },
-          { label: '🙋 Register as Voluntary Donor', action: 'NAVIGATE', payload: 'donors-section' }
-        ]
-      });
-    }
-
-    // SCENARIO 5: 24x7 BANGALORE BLOOD BANK HELPLINES
-    if (text.includes('helpline') || text.includes('phone') || text.includes('call') || text.includes('number') || text.includes('contact') || text.includes('hotline')) {
-      const hospitals = db.prepare('SELECT name, phone, city, address FROM tbl_hospitals LIMIT 6').all();
-
-      return res.json({
-        success: true,
-        type: 'helplines',
-        reply: `📞 **Bangalore 24x7 Emergency Blood Bank Hotlines**:\n\n` +
-               `• **Central Distress Helpline**: +91 80 2553 5151 (Vemana Health Grid)\n` +
-               `• **St. Johns Blood Bank**: +91 80 2206 5000\n` +
-               `• **Victoria Hospital**: +91 80 2670 1150\n` +
-               `• **Manipal Hospital**: +91 80 2502 4444\n` +
-               `• **Bowring Hospital**: +91 80 2559 1362\n` +
-               `• **NIMHANS Blood Center**: +91 80 2699 5000\n\n` +
-               `All centers operate round-the-clock for trauma and emergency allocations.`,
-        suggestedActions: [
-          { label: '🚨 Raise Emergency SOS', action: 'NAVIGATE', payload: 'emergency-section' },
-          { label: '🔍 Check Live Stock', action: 'NAVIGATE', payload: 'stock-section' }
-        ]
-      });
-    }
-
-    // SCENARIO 6: DEFAULT INTELLIGENT TRIAGE
+    // =========================================================================
+    // DEFAULT RESPONSIVE TRIAGE
+    // =========================================================================
     return res.json({
       success: true,
-      type: 'general',
-      reply: `Hello! I am **JeevanBot**, your 24x7 Real-Time Emergency Blood Assistant for Bangalore.\n\n` +
-             `I can help you immediately with:\n` +
-             `• 🚨 **Emergency Blood Distress**: Finding units in seconds & raising SOS alerts\n` +
-             `• 📊 **Live Bangalore Stock Matrix**: Checking real-time hospital inventories\n` +
-             `• 🧪 **Transfusion Compatibility**: Checking who can donate to whom\n` +
-             `• 📅 **Donation Safety**: Calculating your 90-day recovery interval\n` +
-             `• 📞 **Hospital Helplines**: Direct contact numbers across Bengaluru\n\n` +
-             `How can I assist you right now?`,
+      type: 'general_triage',
+      reply: `Hello! I am **JeevanBot AI** 🩺, your real-time emergency healthcare assistant for Bangalore.\n\n` +
+        `📍 **Active Location Context:** *${customerLocalityName}*\n\n` +
+        `I can calculate the **easiest blood availability with the shortest emergency travel time** for you right now.\n\n` +
+        `Try asking:\n` +
+        `• *"I am in Indiranagar, need 2 units of B- urgently"*\n` +
+        `• *"What is the closest blood bank to me right now?"*\n` +
+        `• *"How fast can I get O- blood in Koramangala?"*\n` +
+        `• *"What if patient has Bombay Blood Group?"*\n` +
+        `• *"Can I donate blood if I had a tattoo 4 months ago?"*`,
       suggestedActions: [
-        { label: '🚨 Need Blood Urgently', action: 'ASK', payload: 'I need blood urgently for emergency patient' },
-        { label: '📊 Check Bangalore Live Stock', action: 'ASK', payload: 'Check live blood stock in Bangalore' },
-        { label: '🧪 Transfusion Compatibility', action: 'ASK', payload: 'What is blood compatibility?' },
-        { label: '📞 Emergency Helplines', action: 'ASK', payload: 'Show emergency helplines in Bangalore' }
+        { label: '📍 Find Closest Available Blood', action: 'ASK', payload: 'Where is the closest blood bank with available stock to my location?' },
+        { label: '🚨 Urgent Blood Need in Bangalore', action: 'ASK', payload: 'I need blood urgently for emergency patient in Bangalore!' },
+        { label: '🧬 Rare Blood Groups (Bombay Phenotype)', action: 'ASK', payload: 'What is Bombay Blood Group and how is it transfused?' }
       ]
     });
 
@@ -838,6 +1140,7 @@ app.post('/api/chat', (req, res) => {
     res.status(500).json({ success: false, error: err.message });
   }
 });
+
 
 // Start Server
 app.listen(PORT, () => {

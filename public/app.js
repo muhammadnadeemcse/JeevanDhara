@@ -5,14 +5,14 @@ const API_BASE = '';
 
 // Seed / Local Fallback Datasets (Complete 8 Major Bangalore Centers)
 const FALLBACK_HOSPITALS = [
-  { id: 1, name: 'Vemana Medical Center & Blood Bank', license_no: 'BB-KA-2024-001', phone: '+91 80 2553 5151', city: 'Bangalore', address: 'Koramangala 3rd Block, Bengaluru 560034', stocks: { 'A+': 14, 'A-': 4, 'B+': 19, 'B-': 3, 'AB+': 8, 'AB-': 2, 'O+': 22, 'O-': 5 } },
-  { id: 2, name: 'St. Johns Medical College Hospital', license_no: 'BB-KA-2024-002', phone: '+91 80 2206 5000', city: 'Bangalore', address: 'Sarjapur Main Road, John Nagar, Bengaluru 560034', stocks: { 'A+': 25, 'A-': 6, 'B+': 30, 'B-': 7, 'AB+': 12, 'AB-': 3, 'O+': 35, 'O-': 8 } },
-  { id: 3, name: 'Victoria Hospital Blood Bank', license_no: 'BB-KA-2024-003', phone: '+91 80 2670 1150', city: 'Bangalore', address: 'Fort Road, Near City Market, Bengaluru 560002', stocks: { 'A+': 18, 'A-': 2, 'B+': 22, 'B-': 4, 'AB+': 9,  'AB-': 1, 'O+': 15, 'O-': 3 } },
-  { id: 4, name: 'Manipal Hospital Blood Bank', license_no: 'BB-KA-2024-004', phone: '+91 80 2502 4444', city: 'Bangalore', address: '98, HAL Old Airport Rd, Kodihalli, Bengaluru 560017', stocks: { 'A+': 10, 'A-': 5, 'B+': 15, 'B-': 2, 'AB+': 7,  'AB-': 2, 'O+': 18, 'O-': 6 } },
-  { id: 5, name: 'Bowring & Lady Curzon Hospital Blood Bank', license_no: 'BB-KA-2024-005', phone: '+91 80 2559 1362', city: 'Bangalore', address: 'Lady Curzon Road, Tasker Town, Shivajinagar, Bengaluru 560001', stocks: { 'A+': 16, 'A-': 3, 'B+': 20, 'B-': 5, 'AB+': 6, 'AB-': 1, 'O+': 24, 'O-': 4 } },
-  { id: 6, name: 'NIMHANS Neuro-Center Blood Bank', license_no: 'BB-KA-2024-006', phone: '+91 80 2699 5000', city: 'Bangalore', address: 'Hosur Road, Near Dairy Circle, Bengaluru 560029', stocks: { 'A+': 12, 'A-': 4, 'B+': 18, 'B-': 3, 'AB+': 10, 'AB-': 2, 'O+': 28, 'O-': 7 } },
-  { id: 7, name: 'Narayana Health City Blood Bank', license_no: 'BB-KA-2024-007', phone: '+91 80 7122 2222', city: 'Bangalore', address: '258/A, Bommasandra Industrial Area, Anekal Taluk, Bengaluru 560099', stocks: { 'A+': 22, 'A-': 7, 'B+': 28, 'B-': 6, 'AB+': 14, 'AB-': 4, 'O+': 40, 'O-': 9 } },
-  { id: 8, name: 'KC General Hospital Blood Bank', license_no: 'BB-KA-2024-008', phone: '+91 80 2334 1771', city: 'Bangalore', address: '5th Cross Rd, Malleshwaram, Bengaluru 560003', stocks: { 'A+': 14, 'A-': 3, 'B+': 17, 'B-': 2, 'AB+': 8, 'AB-': 1, 'O+': 20, 'O-': 3 } }
+  { id: 1, name: 'Vemana Medical Center & Blood Bank', license_no: 'BB-KA-2024-001', phone: '+91 80 2553 5151', city: 'Bangalore', address: 'Koramangala 3rd Block, Bengaluru 560034', lat: 12.9345, lng: 77.6250, stocks: { 'A+': 14, 'A-': 4, 'B+': 19, 'B-': 3, 'AB+': 8, 'AB-': 2, 'O+': 22, 'O-': 5 } },
+  { id: 2, name: 'St. Johns Medical College Hospital', license_no: 'BB-KA-2024-002', phone: '+91 80 2206 5000', city: 'Bangalore', address: 'Sarjapur Main Road, John Nagar, Bengaluru 560034', lat: 12.9288, lng: 77.6200, stocks: { 'A+': 25, 'A-': 6, 'B+': 30, 'B-': 7, 'AB+': 12, 'AB-': 3, 'O+': 35, 'O-': 8 } },
+  { id: 3, name: 'Victoria Hospital Blood Bank', license_no: 'BB-KA-2024-003', phone: '+91 80 2670 1150', city: 'Bangalore', address: 'Fort Road, Near City Market, Bengaluru 560002', lat: 12.9634, lng: 77.5756, stocks: { 'A+': 18, 'A-': 2, 'B+': 22, 'B-': 4, 'AB+': 9,  'AB-': 1, 'O+': 15, 'O-': 3 } },
+  { id: 4, name: 'Manipal Hospital Blood Bank', license_no: 'BB-KA-2024-004', phone: '+91 80 2502 4444', city: 'Bangalore', address: '98, HAL Old Airport Rd, Kodihalli, Bengaluru 560017', lat: 12.9587, lng: 77.6483, stocks: { 'A+': 10, 'A-': 5, 'B+': 15, 'B-': 2, 'AB+': 7,  'AB-': 2, 'O+': 18, 'O-': 6 } },
+  { id: 5, name: 'Bowring & Lady Curzon Hospital Blood Bank', license_no: 'BB-KA-2024-005', phone: '+91 80 2559 1362', city: 'Bangalore', address: 'Lady Curzon Road, Tasker Town, Shivajinagar, Bengaluru 560001', lat: 12.9822, lng: 77.6050, stocks: { 'A+': 16, 'A-': 3, 'B+': 20, 'B-': 5, 'AB+': 6, 'AB-': 1, 'O+': 24, 'O-': 4 } },
+  { id: 6, name: 'NIMHANS Neuro-Center Blood Bank', license_no: 'BB-KA-2024-006', phone: '+91 80 2699 5000', city: 'Bangalore', address: 'Hosur Road, Near Dairy Circle, Bengaluru 560029', lat: 12.9406, lng: 77.5986, stocks: { 'A+': 12, 'A-': 4, 'B+': 18, 'B-': 3, 'AB+': 10, 'AB-': 2, 'O+': 28, 'O-': 7 } },
+  { id: 7, name: 'Narayana Health City Blood Bank', license_no: 'BB-KA-2024-007', phone: '+91 80 7122 2222', city: 'Bangalore', address: '258/A, Bommasandra Industrial Area, Anekal Taluk, Bengaluru 560099', lat: 12.8256, lng: 77.6897, stocks: { 'A+': 22, 'A-': 7, 'B+': 28, 'B-': 6, 'AB+': 14, 'AB-': 4, 'O+': 40, 'O-': 9 } },
+  { id: 8, name: 'KC General Hospital Blood Bank', license_no: 'BB-KA-2024-008', phone: '+91 80 2334 1771', city: 'Bangalore', address: '5th Cross Rd, Malleshwaram, Bengaluru 560003', lat: 13.0012, lng: 77.5700, stocks: { 'A+': 14, 'A-': 3, 'B+': 17, 'B-': 2, 'AB+': 8, 'AB-': 1, 'O+': 20, 'O-': 3 } }
 ];
 
 const FALLBACK_DONORS = [
@@ -87,6 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Master Initialization
 async function initPortal() {
+  selectDonationDemoStep(1);
   await loadStats();
   await loadStockData(false);
   await loadDonorsList();
@@ -842,22 +843,127 @@ async function loadActiveAlerts() {
 
 // --------------------------------------------------------------------------
 // 7. REAL-TIME EMERGENCY AI CHATBOT (JeevanBot 🩺)
+// Location-Aware Golden Hour Routing & Dynamic Clinical Assistant
 // --------------------------------------------------------------------------
+let customerLocation = {
+  lat: 12.9345,
+  lng: 77.6250,
+  locality: 'Bangalore Hub (Koramangala)',
+  isDetected: false
+};
+
+const BANGALORE_LOCALITIES_CLIENT = {
+  'koramangala': { name: 'Koramangala', lat: 12.9352, lng: 77.6245 },
+  'hsr': { name: 'HSR Layout', lat: 12.9121, lng: 77.6446 },
+  'indiranagar': { name: 'Indiranagar', lat: 12.9784, lng: 77.6408 },
+  'btm': { name: 'BTM Layout', lat: 12.9166, lng: 77.6101 },
+  'jayanagar': { name: 'Jayanagar', lat: 12.9308, lng: 77.5838 },
+  'whitefield': { name: 'Whitefield', lat: 12.9698, lng: 77.7500 },
+  'electronic city': { name: 'Electronic City', lat: 12.8452, lng: 77.6602 },
+  'malleshwaram': { name: 'Malleshwaram', lat: 13.0031, lng: 77.5643 },
+  'hebbal': { name: 'Hebbal', lat: 13.0358, lng: 77.5970 },
+  'yelahanka': { name: 'Yelahanka', lat: 13.1007, lng: 77.5963 },
+  'marathahalli': { name: 'Marathahalli', lat: 12.9591, lng: 77.6974 },
+  'shivajinagar': { name: 'Shivajinagar', lat: 12.9857, lng: 77.6057 },
+  'mg road': { name: 'MG Road', lat: 12.9744, lng: 77.6080 }
+};
+
+function calcClientHaversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return Math.round((R * c) * 10) / 10;
+}
+
+function estimateClientETA(distKm) {
+  const mins = Math.ceil((distKm / 24) * 60) + 3;
+  return Math.max(3, mins);
+}
+
+function reverseMatchLocality(lat, lng) {
+  let closestName = 'Your Live GPS Location';
+  let minD = 9999;
+  for (const loc of Object.values(BANGALORE_LOCALITIES_CLIENT)) {
+    const d = calcClientHaversineKm(lat, lng, loc.lat, loc.lng);
+    if (d < minD) {
+      minD = d;
+      closestName = minD < 4 ? `Near ${loc.name}, Bangalore` : `Bangalore (${lat.toFixed(3)}, ${lng.toFixed(3)})`;
+    }
+  }
+  return closestName;
+}
+
 function initChatbot() {
   const messagesBox = document.getElementById('chatMessages');
   if (!messagesBox) return;
 
-  // Initial welcome greeting
   messagesBox.innerHTML = `
     <div class="chat-msg bot">
       <div class="msg-bubble">
         Hello! I am <strong>JeevanBot AI</strong> 🩺, your 24x7 Real-Time Emergency Blood Assistant for Bangalore.
         <br><br>
-        In an emergency, type your requirement (e.g. <em>"Need 2 units O- at St Johns"</em>) or tap any quick option below to check live hospital stock immediately.
+        I can find the <strong>easiest blood availability in the shortest emergency travel time</strong> from your exact location!
+        <br><br>
+        Tap <strong>📡 Detect GPS</strong> above or type any Bangalore area (e.g. <em>"I am in Indiranagar, need 2 units of O- urgently"</em>).
       </div>
       <span class="chat-msg-time">Just now • Live Grid Online</span>
     </div>
   `;
+}
+
+function requestCustomerLiveLocation(silent = false) {
+  const locTextEl = document.getElementById('chatCurrentLocText');
+  if (!navigator.geolocation) {
+    if (!silent) showToast('⚠️ Geolocation is not supported by your browser. Type your Bangalore area in chat!');
+    return;
+  }
+
+  if (locTextEl) locTextEl.innerHTML = `Location: <em>Acquiring GPS...</em>`;
+
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+      const areaName = reverseMatchLocality(lat, lng);
+
+      customerLocation = {
+        lat: lat,
+        lng: lng,
+        locality: areaName,
+        isDetected: true
+      };
+
+      if (locTextEl) {
+        locTextEl.innerHTML = `Location: <strong style="color: var(--accent-green);">${areaName}</strong>`;
+      }
+      if (!silent) {
+        showToast(`📍 Real-time GPS acquired: ${areaName}`);
+        sendQuickPrompt('Where is the closest blood bank with available stock to my real-time location?');
+      }
+    },
+    (err) => {
+      if (locTextEl) {
+        locTextEl.innerHTML = `Location: <strong>Bangalore Hub (Koramangala)</strong>`;
+      }
+      if (!silent) {
+        showToast('⚠️ GPS access denied. Just type your area (e.g., "Indiranagar", "Whitefield") in the chat!');
+      }
+    },
+    { enableHighAccuracy: true, timeout: 6000 }
+  );
+}
+
+function findClosestBloodBanksToCustomer() {
+  if (!isChatOpen) toggleChatWindow();
+  if (!customerLocation.isDetected && navigator.geolocation) {
+    requestCustomerLiveLocation(false);
+  } else {
+    sendQuickPrompt('Where is the closest blood bank with available stock to my location right now?');
+  }
 }
 
 function toggleChatWindow() {
@@ -907,19 +1013,22 @@ async function handleChatSubmit(e) {
 
   input.value = '';
 
-  // Render User Message
   renderUserMessage(userText);
   scrollChatToBottom();
 
-  // Show Typing Indicator
   showChatTyping();
   scrollChatToBottom();
 
   try {
+    const payload = {
+      message: userText,
+      location: customerLocation.isDetected ? customerLocation : null
+    };
+
     const res = await fetch(`${API_BASE}/api/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: userText })
+      body: JSON.stringify(payload)
     });
 
     hideChatTyping();
@@ -927,6 +1036,18 @@ async function handleChatSubmit(e) {
     if (res.ok) {
       const data = await res.json();
       if (data.success) {
+        if (data.customerLocation && data.customerLocation.isExplicit) {
+          customerLocation = {
+            lat: data.customerLocation.lat,
+            lng: data.customerLocation.lng,
+            locality: data.customerLocation.name,
+            isDetected: true
+          };
+          const locTextEl = document.getElementById('chatCurrentLocText');
+          if (locTextEl) {
+            locTextEl.innerHTML = `Location: <strong style="color: var(--accent-blue);">${data.customerLocation.name}</strong>`;
+          }
+        }
         renderBotReply(data);
         scrollChatToBottom();
         return;
@@ -934,7 +1055,6 @@ async function handleChatSubmit(e) {
     }
   } catch (err) {}
 
-  // Fallback Local NLP triage engine if server API call fails
   hideChatTyping();
   const fallbackData = executeLocalBotTriage(userText);
   renderBotReply(fallbackData);
@@ -980,39 +1100,73 @@ function renderBotReply(data) {
   div.className = 'chat-msg bot';
 
   let formattedText = data.reply || 'Here is the requested information:';
-  // Simple markdown formatting
   formattedText = formattedText
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
     .replace(/\n\n/g, '<br><br>')
-    .replace(/\n•/g, '<br>•');
+    .replace(/\n•/g, '<br>•')
+    .replace(/\n/g, '<br>');
 
   let extraHtml = '';
 
-  // 1. Hospital cards if returned
+  // 1. Geo-Routed Hospital Cards (if distanceKm & etaMins present)
   if (data.hospitals && data.hospitals.length > 0) {
-    extraHtml += `<div class="chat-hosp-list">`;
-    data.hospitals.slice(0, 4).forEach(h => {
-      extraHtml += `
-        <div class="chat-hosp-item">
-          <div class="chi-left">
-            <h5>${h.name || h.hospital_name}</h5>
-            <p>📍 ${h.city || 'Bangalore'} • ${h.address ? h.address.slice(0, 32) + '...' : ''}</p>
+    const hasRoutingData = data.hospitals[0].etaMins !== undefined;
+    if (hasRoutingData) {
+      data.hospitals.slice(0, 3).forEach((h, idx) => {
+        const isOptimal = idx === 0 && (h.units === undefined || h.units > 0);
+        const mapsUrl = h.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ' Bangalore')}`;
+        const unitsLabel = h.units !== undefined ? `${h.units} units (${data.targetGroup || 'Available'})` : `${h.total_units || 'Multiple'} total units`;
+
+        extraHtml += `
+          <div class="chat-route-card ${isOptimal ? 'optimal' : ''}">
+            <div class="crc-header">
+              <div class="crc-title">${isOptimal ? '⚡ ' : ''}${h.name || h.hospital_name}</div>
+              <span class="crc-eta-tag ${isOptimal ? 'urgent' : ''}">⏱️ ${h.etaMins} mins (${h.distanceKm} km)</span>
+            </div>
+            <div class="crc-meta">📍 ${h.address || h.city}</div>
+            <div class="crc-stock-line">
+              <span>Live Inventory:</span>
+              <span style="color: ${h.units === 0 ? 'var(--primary-crimson)' : 'var(--accent-green)'};">🩸 ${unitsLabel}</span>
+            </div>
+            <div class="crc-actions">
+              <a href="${mapsUrl}" target="_blank" class="crc-btn crc-btn-maps">🗺️ Google Maps</a>
+              <a href="tel:${h.phone}" class="crc-btn crc-btn-call">📞 Call Desk</a>
+            </div>
           </div>
-          <div style="display: flex; align-items: center; gap: 6px;">
-            ${h.units !== undefined ? `<span class="chi-units-tag">${h.units}u</span>` : ''}
-            <a href="tel:${h.phone}" class="btn btn-sm btn-crimson" style="padding: 4px 8px; font-size: 11px;">📞 Call</a>
+        `;
+      });
+    } else {
+      extraHtml += `<div class="chat-hosp-list">`;
+      data.hospitals.slice(0, 4).forEach(h => {
+        extraHtml += `
+          <div class="chat-hosp-item">
+            <div class="chi-left">
+              <h5>${h.name || h.hospital_name}</h5>
+              <p>📍 ${h.city || 'Bangalore'} • ${h.address ? h.address.slice(0, 32) + '...' : ''}</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              ${h.units !== undefined ? `<span class="chi-units-tag">${h.units}u</span>` : ''}
+              <a href="tel:${h.phone}" class="btn btn-sm btn-crimson" style="padding: 4px 8px; font-size: 11px;">📞 Call</a>
+            </div>
           </div>
-        </div>
-      `;
-    });
-    extraHtml += `</div>`;
+        `;
+      });
+      extraHtml += `</div>`;
+    }
   }
 
   // 2. Action buttons
   if (data.suggestedActions && data.suggestedActions.length > 0) {
     extraHtml += `<div class="chat-action-btn-row">`;
     data.suggestedActions.forEach(act => {
-      if (act.action === 'TRIGGER_SOS') {
+      if (act.action === 'OPEN_MAPS') {
+        extraHtml += `
+          <a href="${act.payload}" target="_blank" class="chat-interactive-btn" style="border-color: #1D4ED8; color: #1D4ED8;">
+            ${act.label}
+          </a>
+        `;
+      } else if (act.action === 'TRIGGER_SOS') {
         extraHtml += `
           <button class="chat-interactive-btn danger-fill" onclick="handleBotActionSos('${act.payload.bloodGroup}', ${act.payload.units})">
             ${act.label}
@@ -1049,7 +1203,6 @@ function renderBotReply(data) {
 }
 
 function handleBotActionSos(bloodGroup, units) {
-  // Autofill emergency form & navigate
   const groupSelect = document.getElementById('webAlertBloodGroup');
   const unitsInput = document.getElementById('webAlertUnits');
   if (groupSelect) groupSelect.value = bloodGroup || 'O-';
@@ -1061,82 +1214,83 @@ function handleBotActionSos(bloodGroup, units) {
 
 function triggerChatSOS() {
   if (!isChatOpen) toggleChatWindow();
-  sendQuickPrompt('🚨 EMERGENCY: Patient urgently requires blood transfusion in Bangalore!');
+  sendQuickPrompt('🚨 EMERGENCY: Patient urgently requires blood transfusion! Find shortest route from my location.');
 }
 
-// Fallback Local NLP Triage Engine
+// Fallback Local Geo-Routing & NLP Triage Engine
 function executeLocalBotTriage(userText) {
   const text = userText.toLowerCase();
   const bgMatch = userText.match(/(AB\+|AB-|A\+|A-|B\+|B-|O\+|O-)/i);
   const targetGroup = bgMatch ? bgMatch[1].toUpperCase() : null;
 
-  if (text.includes('urgent') || text.includes('emergency') || text.includes('icu') || text.includes('accident') || text.includes('need blood')) {
-    const bg = targetGroup || 'O-';
-    const matchingHospitals = cachedHospitals.map(h => ({
-      name: h.name,
-      phone: h.phone,
-      city: h.city,
-      address: h.address,
-      units: (h.stocks && h.stocks[bg]) || 0
-    })).filter(h => h.units > 0).slice(0, 3);
+  // Detect locality in text
+  let activeLat = customerLocation.lat;
+  let activeLng = customerLocation.lng;
+  let activeName = customerLocation.locality;
 
-    return {
-      type: 'emergency',
-      reply: `🚨 **EMERGENCY ASSISTANCE ACTIVATED**: Tracking available **${bg}** units across Bangalore hospitals right now. Tap a hospital desk to dial directly or raise an instant distress SOS broadcast.`,
-      hospitals: matchingHospitals,
-      suggestedActions: [
-        { label: `🚨 Broadcast Emergency SOS for ${bg}`, action: 'TRIGGER_SOS', payload: { bloodGroup: bg, units: 2 } },
-        { label: '📞 Call 24x7 Helpline (+91 80 2553 5151)', action: 'CALL_HOTLINE', payload: '+918025535151' }
-      ]
-    };
-  }
-
-  if (text.includes('stock') || text.includes('available') || text.includes('how many')) {
-    if (targetGroup) {
-      let total = 0;
-      cachedHospitals.forEach(h => total += ((h.stocks && h.stocks[targetGroup]) || 0));
-      return {
-        reply: `📊 **Bangalore Real-Time Stock for ${targetGroup}**: A total of **${total} units** are available across accredited hospital blood banks.`,
-        suggestedActions: [
-          { label: '📊 View Full Stock Matrix', action: 'NAVIGATE', payload: 'stock-section' },
-          { label: '🧪 Transfusion Compatibility', action: 'ASK', payload: `Who can receive ${targetGroup}?` }
-        ]
-      };
-    } else {
-      return {
-        reply: `📊 **Bangalore Real-Time Stock Overview**: All 8 accredited hospital centers are actively syncing inventory. High reserves for O+ and A+, critical attention needed for Rh-negative types.`,
-        suggestedActions: [
-          { label: '🔍 Check O- Stock', action: 'ASK', payload: 'Check O- stock' },
-          { label: '📊 View Full Hospital Ledger', action: 'NAVIGATE', payload: 'stock-section' }
-        ]
-      };
+  for (const [key, loc] of Object.entries(BANGALORE_LOCALITIES_CLIENT)) {
+    if (text.includes(key)) {
+      activeLat = loc.lat;
+      activeLng = loc.lng;
+      activeName = loc.name;
+      break;
     }
   }
 
-  if (text.includes('compatib') || text.includes('can i receive') || text.includes('can i donate')) {
+  const isUrgent = /(urgent|emergency|critical|icu|accident|need blood|closest|nearest|shortest|fastest)/i.test(text);
+
+  if (isUrgent || targetGroup) {
+    const bg = targetGroup || 'O-';
+    const scored = cachedHospitals.map(h => {
+      const units = (h.stocks && h.stocks[bg]) ? h.stocks[bg] : 0;
+      const distKm = calcClientHaversineKm(activeLat, activeLng, h.lat || 12.9345, h.lng || 77.6250);
+      const etaMins = estimateClientETA(distKm);
+      const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${activeLat},${activeLng}&destination=${h.lat || 12.9345},${h.lng || 77.6250}&travelmode=driving`;
+      return { ...h, units, distanceKm: distKm, etaMins, mapsUrl };
+    }).sort((a, b) => {
+      if (a.units > 0 && b.units === 0) return -1;
+      if (a.units === 0 && b.units > 0) return 1;
+      return a.etaMins - b.etaMins;
+    });
+
+    const best = scored[0];
     return {
-      reply: `🧪 **Blood Compatibility Guide**:\n\n• **O-**: Universal Donor (safe for all recipients)\n• **AB+**: Universal Recipient (can receive all types)\n• Rh+ can donate to Rh+ only.\n• Rh- can donate to both Rh+ and Rh-.`,
+      type: 'emergency_routing',
+      targetGroup: bg,
+      reply: `🚨 **GOLDEN HOUR ROUTE FROM ${activeName.toUpperCase()}**:\n\n⚡ **Fastest Available Match:** **${best.name}** (${best.distanceKm} km, ⏱️ ~${best.etaMins} mins away) with **${best.units} units of ${bg}** in reserve.`,
+      hospitals: scored.slice(0, 3),
       suggestedActions: [
-        { label: '🧪 Open Clinical Suite', action: 'NAVIGATE', payload: 'clinical-tools' }
+        { label: `🗺️ Start Navigation (${best.etaMins} mins)`, action: 'OPEN_MAPS', payload: best.mapsUrl },
+        { label: `🚨 Broadcast SOS for ${bg}`, action: 'TRIGGER_SOS', payload: { bloodGroup: bg, units: 2 } }
       ]
     };
   }
 
-  if (text.includes('eligib') || text.includes('interval') || text.includes('rule') || text.includes('tattoo')) {
+  if (/(scheme|government|govt|eraktkosh|e-raktkosh|nbtc|ksbtc|casual leave|leave|ayushman|arogya|credit card)/i.test(text)) {
     return {
-      reply: `🩸 **Donation Eligibility Rules**:\n\n1. **90-Day Interval**: Minimum 90 days required between whole blood donations.\n2. **Age & Weight**: Age 18–65, weight ≥ 45 kg.\n3. **Hemoglobin**: ≥ 12.5 g/dL.\n4. **Alcohol**: Avoid for 24 hours prior.\n5. **Tattoos/Piercings**: 6 months waiting period.`,
+      reply: `🏛️ **Government Schemes & Rights for Blood Donors (India & Karnataka)**:\n\n• **e-RaktKosh (MoHFW)**: National digital portal tracking licensed blood banks.\n• **KSBTC Donor Credit Card**: Priority replacement-free units for donor & family for 12 months.\n• **Special Casual Leave**: 1 Day paid leave for Central/Karnataka Govt employees on donation day.\n• **Ayushman Bharat — Arogya Karnataka**: Cashless transfusion & component therapy for eligible families.`,
       suggestedActions: [
-        { label: '⏳ Check 90-Day Calculator', action: 'NAVIGATE', payload: 'clinical-tools' }
+        { label: '🏛️ View All Government Schemes', action: 'NAVIGATE', payload: 'govt-schemes' },
+        { label: '🙋 Register as Hero Donor', action: 'NAVIGATE', payload: 'donors-section' }
+      ]
+    };
+  }
+
+  if (/(process|step by step|how does donation|what happens when i donate|450 ml|phlebotomy)/i.test(text)) {
+    return {
+      reply: `🩸 **Blood Donation 5-Stage Clinical Process (~35–45 mins)**:\n\n1. **Digital Check-In & OTP** (5 mins)\n2. **Vitals & Hemoglobin Check** ≥ 12.5 g/dL (5 mins)\n3. **Sterile Collection** of 350/450 ml (8–10 mins)\n4. **Rest & Refreshments** (15 mins)\n5. **Component Separation**: 1 unit splits into PRBC, FFP & Platelets — **saving 3 lives!**`,
+      suggestedActions: [
+        { label: '🩸 Launch Interactive Process Demo', action: 'NAVIGATE', payload: 'donation-demo' }
       ]
     };
   }
 
   return {
-    reply: `Hello! I am **JeevanBot AI**. How can I assist you today?\n\n• 🚨 Finding urgent blood in Bangalore\n• 📊 Checking hospital inventory\n• 🧪 Transfusion compatibility\n• 📞 Emergency helplines`,
+    reply: `Hello! I am **JeevanBot AI** 🩺. Active Location: *${activeName}*.\n\nAsk me anything about nearest hospitals, shortest travel times, government schemes, donation walkthroughs, rare blood types (Bombay/Rh-null), or eligibility.`,
     suggestedActions: [
-      { label: '🚨 Emergency Blood Request', action: 'ASK', payload: 'I need blood urgently for emergency patient!' },
-      { label: '📊 Check Bangalore Stock', action: 'ASK', payload: 'Check live blood stock in Bangalore' },
-      { label: '📞 Hospital Helplines', action: 'ASK', payload: 'Show emergency helplines in Bangalore' }
+      { label: '📍 Closest Blood Banks to Me', action: 'ASK', payload: 'Where is the closest blood bank to me right now?' },
+      { label: '🏛️ Govt Schemes & Leave Rules', action: 'ASK', payload: 'What government schemes exist for blood donors?' },
+      { label: '🚨 Urgent Blood Need', action: 'ASK', payload: 'I need O- blood urgently!' }
     ]
   };
 }
@@ -1310,4 +1464,152 @@ function showToast(msg) {
   setTimeout(() => {
     toast.classList.remove('show');
   }, 4000);
+}
+
+// --------------------------------------------------------------------------
+// 10. INTERACTIVE BLOOD DONATION PROCESS DEMO & MYTHS ACCORDION
+// --------------------------------------------------------------------------
+const DONATION_DEMO_STEPS = [
+  {
+    step: 1,
+    emoji: '📱',
+    stageTag: 'STAGE 1 OF 5 • DURATION: ~5 MINS',
+    vitalMetric: 'Identity + 6-Digit OTP + Medical History Check',
+    title: 'Digital Check-In & Fraud-Free OTP Screening',
+    description: 'Upon arriving at an accredited Bangalore blood bank (or registering via JeevanDhara), donors complete a quick digital medical history questionnaire and verify their mobile identity via 6-digit OTP to ensure zero dead contacts.',
+    checks: [
+      '✓ Govt Photo ID Verified (Aadhaar / DL)',
+      '✓ 6-Digit OTP Phone Authentication',
+      '✓ Age Confirmation (18–65 Years)',
+      '✓ Medical & Travel History Screening'
+    ]
+  },
+  {
+    step: 2,
+    emoji: '🩺',
+    stageTag: 'STAGE 2 OF 5 • DURATION: ~5 MINS',
+    vitalMetric: 'Hb ≥ 12.5 g/dL • BP: 120/80 mmHg • Weight ≥ 45 kg',
+    title: 'Mini-Health Screening & Vitals Check',
+    description: 'A licensed physician checks your vital parameters before approving donation. A painless finger-prick drop confirms hemoglobin is at least 12.5 g/dL, protecting both the donor from anemia and the recipient with high-quality blood.',
+    checks: [
+      '✓ Hemoglobin ≥ 12.5 g/dL Verified',
+      '✓ Blood Pressure (100–140 / 60–90 mmHg)',
+      '✓ Normal Body Temp & Pulse (60–100 bpm)',
+      '✓ Body Weight ≥ 45 kg Confirmed'
+    ]
+  },
+  {
+    step: 3,
+    emoji: '🩸',
+    stageTag: 'STAGE 3 OF 5 • DURATION: ~8–10 MINS',
+    vitalMetric: 'Volume: 350 ml / 450 ml • Sterile Single-Use Needle',
+    title: 'Sterile Phlebotomy (Safe Blood Collection)',
+    description: 'You relax in a reclined donor chair while a trained phlebotomist cleans your arm with antiseptic and uses a brand-new, factory-sealed, sterile disposable needle. Collection of 350 ml (or 450 ml for >55 kg) takes just 8–10 minutes.',
+    checks: [
+      '✓ 100% Brand-New Sterile Single-Use Kit',
+      '✓ CPDA-1 / SAGM Anticoagulant Bag',
+      '✓ Automated Blood Shaker Scale Monitoring',
+      '✓ Zero Infection Risk to Donor'
+    ]
+  },
+  {
+    step: 4,
+    emoji: '🧃',
+    stageTag: 'STAGE 4 OF 5 • DURATION: ~10–15 MINS',
+    vitalMetric: '500 ml Hydration • KSBTC Donor Credit Card Issued',
+    title: 'Post-Donation Rest, Refreshments & Donor Card',
+    description: 'After needle removal and sterile bandaging, you rest in the refreshment lounge for 10–15 minutes with fruit juice and glucose snacks to restore plasma volume. You receive your official KSBTC Voluntary Donor Credit Card & certificate.',
+    checks: [
+      '✓ Refreshment & Electrolyte Replenishment',
+      '✓ 15-Minute Medical Observation Check',
+      '✓ KSBTC Donor Credit Card Issued (1 Year)',
+      '✓ Govt. Special Casual Leave Certificate'
+    ]
+  },
+  {
+    step: 5,
+    emoji: '🧪',
+    stageTag: 'STAGE 5 OF 5 • LAB PROCESSING & ACID SYNC',
+    vitalMetric: '3 Therapies Created • 5 TTI Screens • Live Inventory +1u',
+    title: 'Lab Component Split & Live JeevanDhara Sync',
+    description: 'Inside the lab, your single unit undergoes TTI testing (HIV, Hepatitis B/C, Malaria, Syphilis) and refrigerated centrifugation to separate PRBC, Fresh Frozen Plasma, and Platelets—saving up to 3 lives—while updating JeevanDhara’s live stock!',
+    checks: [
+      '✓ Centrifuged into PRBC, FFP & Platelets',
+      '✓ Mandatory 5-Pathogen TTI Safety Screening',
+      '✓ Barcoded per e-RaktKosh / NBTC Standards',
+      '✓ Real-Time ACID Stock Ledger Incremented'
+    ]
+  }
+];
+
+let currentDemoStep = 1;
+let demoAutoPlayInterval = null;
+
+function selectDonationDemoStep(stepNum) {
+  currentDemoStep = stepNum;
+  const data = DONATION_DEMO_STEPS.find(s => s.step === stepNum) || DONATION_DEMO_STEPS[0];
+
+  // Update stepper buttons
+  const buttons = document.querySelectorAll('#demoStepperBar .demo-step-btn');
+  buttons.forEach((btn, idx) => {
+    const sIdx = idx + 1;
+    btn.classList.toggle('active', sIdx === stepNum);
+    btn.classList.toggle('completed', sIdx < stepNum);
+  });
+
+  // Update progress bar
+  const fill = document.getElementById('demoProgressFill');
+  if (fill) {
+    fill.style.width = `${(stepNum / DONATION_DEMO_STEPS.length) * 100}%`;
+  }
+
+  // Render stage body
+  const display = document.getElementById('demoStageDisplay');
+  if (!display) return;
+
+  display.innerHTML = `
+    <div class="demo-stage-grid">
+      <div class="demo-visual-box">
+        <div class="dvb-stage-tag">${data.stageTag}</div>
+        <div class="dvb-emoji">${data.emoji}</div>
+        <h4>Stage ${data.step}: ${data.title.split('&')[0].trim()}</h4>
+        <div class="dvb-vital-metric">${data.vitalMetric}</div>
+      </div>
+      <div class="demo-details-col">
+        <h3>${data.title}</h3>
+        <p>${data.description}</p>
+        <ul class="demo-checks-list">
+          ${data.checks.map(c => `<li>${c}</li>`).join('')}
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+function nextDonationDemoStep() {
+  const next = (currentDemoStep % DONATION_DEMO_STEPS.length) + 1;
+  selectDonationDemoStep(next);
+}
+
+function toggleDemoAutoPlay() {
+  const btn = document.getElementById('demoAutoPlayBtn');
+  if (demoAutoPlayInterval) {
+    clearInterval(demoAutoPlayInterval);
+    demoAutoPlayInterval = null;
+    if (btn) btn.textContent = '▶ Auto-Play Walkthrough';
+  } else {
+    if (btn) btn.textContent = '⏸ Pause Walkthrough';
+    nextDonationDemoStep();
+    demoAutoPlayInterval = setInterval(nextDonationDemoStep, 4000);
+  }
+}
+
+function toggleMythItem(itemEl) {
+  if (!itemEl) return;
+  const isOpen = itemEl.classList.contains('open');
+  itemEl.classList.toggle('open', !isOpen);
+  const icon = itemEl.querySelector('.myth-toggle-icon');
+  if (icon) {
+    icon.textContent = !isOpen ? '−' : '+';
+  }
 }

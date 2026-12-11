@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body {
+    margin: 0; padding: 24px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #ffffff; width: 1000px; height: 580px; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+  }
+  .flow-container {
+    display: flex; flex-direction: column; align-items: center; width: 95%; gap: 14px;
+  }
+  .step-box {
+    background: #0B2545; color: white; padding: 12px 24px; border-radius: 8px;
+    font-size: 15px; font-weight: 600; text-align: center; width: 700px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  .arrow {
+    color: #C81D31; font-size: 20px; font-weight: bold; line-height: 1;
+  }
+  .decision-box {
+    background: #FEF3C7; color: #92400E; border: 2px solid #F59E0B; padding: 14px 28px;
+    border-radius: 10px; font-size: 15px; font-weight: 700; text-align: center; width: 550px;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+  }
+  .branches {
+    display: flex; justify-content: space-between; width: 100%; gap: 20px; margin-top: 4px;
+  }
+  .branch-card {
+    flex: 1; border-radius: 8px; padding: 14px 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .branch-yes {
+    background: #ECFDF5; border: 2px solid #10B981;
+  }
+  .branch-yes .title {
+    color: #065F46; font-size: 15px; font-weight: 700; text-transform: uppercase;
+  }
+  .branch-no {
+    background: #FFF1F2; border: 2px solid #F43F5E;
+  }
+  .branch-no .title {
+    color: #9F1239; font-size: 15px; font-weight: 700; text-transform: uppercase;
+  }
+  .branch-card ul {
+    margin: 0; padding-left: 20px; font-size: 12.5px; color: #334155; line-height: 1.5;
+  }
+  .final-step {
+    background: #1E293B; color: white; padding: 10px 24px; border-radius: 6px;
+    font-size: 13.5px; font-weight: 600; text-align: center; width: 85%;
+  }
+</style>
+</head>
+<body>
+  <div class="flow-container">
+    <div class="step-box">
+      1. Emergency Query: Blood Group (e.g. O-) + City Locality / Browser GPS
+    </div>
+    <div class="arrow">↓</div>
+    <div class="decision-box">
+      2. Check Hospital Blood Bank Reserves: Does Stock > 0 Units Exist?
+    </div>
+    <div class="branches">
+      <div class="branch-card branch-yes">
+        <div class="title">✓ YES: Hospital Stock Available</div>
+        <ul>
+          <li>Rank stocked hospitals by <b>Haversine distance & shortest travel ETA</b></li>
+          <li>Display live available units, hospital address, and contact hotline</li>
+          <li>1-Click Launch <b>Google Maps Turn-by-Turn Navigation</b></li>
+          <li>Direct attendant to blood bank desk for immediate procurement</li>
+        </ul>
+      </div>
+      <div class="branch-card branch-no">
+        <div class="title">✗ NO: Stock = 0 (Shortage Fallback)</div>
+        <ul>
+          <li>Execute <b>Slide 8 ABO/Rh Compatibility Engine</b> (e.g. O- donors)</li>
+          <li>Query active & verified voluntary donors in <b>tbl_donors</b></li>
+          <li>Filter donors by proximity and <b>Available status</b> (90-day safe interval)</li>
+          <li>Dispatch <b>SOS Distress Alert</b> to matching donors with 1-tap call dialer</li>
+        </ul>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="final-step">
+      3. Hospital Confirms Transfusion / Donation -> Update ACID Stock Ledger -> Issue Donor Certificate
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body {
+    margin: 0; padding: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #ffffff; width: 1000px; height: 580px; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .tiers-row {
+    display: flex; justify-content: space-between; gap: 16px; width: 100%;
+  }
+  .tier-col {
+    flex: 1; border-radius: 8px; border: 1.5px solid #CBD5E1; padding: 14px;
+    background: #F8FAFC; box-shadow: 0 4px 10px rgba(0,0,0,0.04); display: flex; flex-direction: column;
+  }
+  .tier-header {
+    font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    padding-bottom: 8px; margin-bottom: 8px; border-bottom: 2px solid;
+  }
+  .t1 { border-color: #1D4ED8; background: #EFF6FF; }
+  .t1 .tier-header { color: #1D4ED8; border-color: #3B82F6; }
+  .t2 { border-color: #C81D31; background: #FFF1F2; }
+  .t2 .tier-header { color: #C81D31; border-color: #F43F5E; }
+  .t3 { border-color: #065F46; background: #ECFDF5; }
+  .t3 .tier-header { color: #065F46; border-color: #10B981; }
+  .t4 { border-color: #D97706; background: #FFFBEB; }
+  .t4 .tier-header { color: #D97706; border-color: #F59E0B; }
+  ul {
+    margin: 0; padding-left: 18px; font-size: 12px; color: #1E293B; line-height: 1.55;
+  }
+  .schema-box {
+    background: #0B2545; color: white; border-radius: 8px; padding: 12px 18px; margin-top: 10px;
+  }
+  .schema-title {
+    font-size: 13px; font-weight: 700; color: #FEE2E2; margin-bottom: 6px; letter-spacing: 0.5px;
+  }
+  .table-pills {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .pill {
+    background: #173B68; border: 1px solid #335C8E; padding: 5px 10px; border-radius: 5px;
+    font-family: 'Consolas', monospace; font-size: 11px; color: #E2E8F0;
+  }
+</style>
+</head>
+<body>
+  <div class="tiers-row">
+    <div class="tier-col t1">
+      <div class="tier-header">1. Presentation Layer</div>
+      <ul>
+        <li><b>Desktop Web Portal</b>: 1280px responsive dashboard (HTML5, CSS3, JS)</li>
+        <li><b>Android Companion APK</b>: Kotlin, Jetpack Compose WebView</li>
+        <li><b>Native Phone Dialer</b>: Intent.ACTION_DIAL for 1-tap calls</li>
+        <li><b>Offline Fallback Cache</b>: Bundled local JSON & assets</li>
+      </ul>
+    </div>
+    <div class="tier-col t2">
+      <div class="tier-header">2. Application / API Layer</div>
+      <ul>
+        <li><b>Node.js & Express REST API</b>: /api/search, /api/stock, /api/chat</li>
+        <li><b>Slide 8 Decision Engine</b>: Stock-first, donor-fallback logic</li>
+        <li><b>10s Real-Time Stock Pulse</b>: Simulates usage & delta flashes</li>
+        <li><b>6-Digit OTP Generator</b>: Secure verification service</li>
+      </ul>
+    </div>
+    <div class="tier-col t3">
+      <div class="tier-header">3. Data Layer (ACID SQLite)</div>
+      <ul>
+        <li><b>Relational node:sqlite</b>: ACID transactional integrity</li>
+        <li><b>5 Normalized Tables</b>: Foreign keys & unique constraints</li>
+        <li><b>Composite Index</b>: UNIQUE(hospital_id, blood_group)</li>
+        <li><b>Zero Race Conditions</b>: Atomic inventory upserts</li>
+      </ul>
+    </div>
+    <div class="tier-col t4">
+      <div class="tier-header">4. External Services & AI</div>
+      <ul>
+        <li><b>JeevanBot AI Engine</b>: Location & blood triage chatbot</li>
+        <li><b>HTML5 Geolocation API</b>: Live GPS coordinate capture</li>
+        <li><b>Haversine Distance Math</b>: Urban shortest travel ETA</li>
+        <li><b>Google Maps Intent API</b>: 1-click turn-by-turn routes</li>
+      </ul>
+    </div>
+  </div>
+  <div class="schema-box">
+    <div class="schema-title">ACID RELATIONAL DATABASE SCHEMA (database.js — 5 Core Entities)</div>
+    <div class="table-pills">
+      <div class="pill"><b>tbl_hospitals</b> (8 Bangalore blood banks + GPS)</div>
+      <div class="pill"><b>tbl_blood_stock</b> (64 live unit entries)</div>
+      <div class="pill"><b>tbl_donors</b> (OTP-verified voluntary donors)</div>
+      <div class="pill"><b>tbl_emergency_alerts</b> (SOS distress queue)</div>
+      <div class="pill"><b>tbl_stock_activity</b> (Real-time audit log)</div>
+    </div>
+  </div>
+</body>
+</html>

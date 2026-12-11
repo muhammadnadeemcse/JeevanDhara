@@ -63,10 +63,12 @@
       <!-- Desktop Navigation Menu -->
       <nav class="nav-menu">
         <a href="#search-section" class="nav-link active" onclick="setActiveNav(this)">🔍 Find Blood</a>
-        <a href="#stock-section" class="nav-link" onclick="setActiveNav(this)">📊 Live Stock Matrix</a>
-        <a href="#clinical-tools" class="nav-link" onclick="setActiveNav(this)">🧪 Clinical Tools</a>
-        <a href="#donors-section" class="nav-link" onclick="setActiveNav(this)">🙋 Donor Registry</a>
-        <a href="#emergency-section" class="nav-link" onclick="setActiveNav(this)">🚨 Emergency SOS</a>
+        <a href="#stock-section" class="nav-link" onclick="setActiveNav(this)">📊 Live Stock</a>
+        <a href="#clinical-tools" class="nav-link" onclick="setActiveNav(this)">🧪 Clinical</a>
+        <a href="#donors-section" class="nav-link" onclick="setActiveNav(this)">🙋 Donors</a>
+        <a href="#donation-demo" class="nav-link" onclick="setActiveNav(this)">🩸 Demo</a>
+        <a href="#govt-schemes" class="nav-link" onclick="setActiveNav(this)">🏛️ Schemes</a>
+        <a href="#emergency-section" class="nav-link" onclick="setActiveNav(this)">🚨 SOS</a>
       </nav>
 
       <!-- Header CTAs -->
@@ -523,6 +525,343 @@
     </div>
   </section>
 
+  <!-- SECTION 6: INTERACTIVE BLOOD DONATION PROCESS DEMO -->
+  <section class="page-section bg-slate" id="donation-demo">
+    <div class="web-container">
+      <div class="section-intro">
+        <div class="section-pill">STEP-BY-STEP CLINICAL WALKTHROUGH</div>
+        <h2 class="section-heading">Interactive Blood Donation Process Demo</h2>
+        <p class="section-subheading">
+          Explore the complete, sterile 45-minute voluntary blood donation journey—from digital OTP check-in to component separation where 1 unit saves up to 3 lives.
+        </p>
+      </div>
+
+      <div class="demo-stage-container">
+        <!-- Stepper Navigation Bar -->
+        <div class="demo-stepper-bar" id="demoStepperBar">
+          <button class="demo-step-btn active" onclick="selectDonationDemoStep(1)">
+            <span class="dsb-num">1</span>
+            <span class="dsb-label">Digital Check-In</span>
+          </button>
+          <button class="demo-step-btn" onclick="selectDonationDemoStep(2)">
+            <span class="dsb-num">2</span>
+            <span class="dsb-label">Vitals & Hb Test</span>
+          </button>
+          <button class="demo-step-btn" onclick="selectDonationDemoStep(3)">
+            <span class="dsb-num">3</span>
+            <span class="dsb-label">Sterile Collection</span>
+          </button>
+          <button class="demo-step-btn" onclick="selectDonationDemoStep(4)">
+            <span class="dsb-num">4</span>
+            <span class="dsb-label">Rest & Refreshment</span>
+          </button>
+          <button class="demo-step-btn" onclick="selectDonationDemoStep(5)">
+            <span class="dsb-num">5</span>
+            <span class="dsb-label">Component Split</span>
+          </button>
+        </div>
+
+        <!-- Progress Track -->
+        <div class="demo-progress-track">
+          <div class="demo-progress-fill" id="demoProgressFill" style="width: 20%;"></div>
+        </div>
+
+        <!-- Dynamic Interactive Stage Content -->
+        <div class="demo-stage-body" id="demoStageDisplay">
+          <!-- Injected dynamically via JS -->
+        </div>
+
+        <!-- Demo Playback Controls -->
+        <div class="demo-controls-footer">
+          <div class="dcf-left">
+            <span class="dcf-timer-pill" id="demoTotalTimeTag">⏱️ Total Clinical Duration: ~35–45 mins</span>
+          </div>
+          <div class="dcf-right">
+            <button class="btn btn-sm btn-outline-navy" id="demoAutoPlayBtn" onclick="toggleDemoAutoPlay()">▶ Auto-Play Walkthrough</button>
+            <button class="btn btn-sm btn-crimson" onclick="nextDonationDemoStep()">Next Stage ➔</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1 Donation Saves 3 Lives Component Breakdown -->
+      <div class="impact-split-banner">
+        <div class="isb-header">
+          <span class="section-pill danger-pill">1 DONATION = 3 LIVES SAVED</span>
+          <h3>What Happens to Your 450 ml Whole Blood Unit?</h3>
+          <p>Inside the blood bank lab, refrigerated centrifugation separates a single whole blood donation into three specialized therapies:</p>
+        </div>
+        <div class="impact-cards-3">
+          <div class="impact-comp-card">
+            <div class="icc-badge red">PRBC • 2°C – 6°C</div>
+            <h4>🔴 Packed Red Blood Cells</h4>
+            <p>Used for major trauma, open-heart surgery, obstetric hemorrhage, and severe anemia.</p>
+            <div class="icc-meta">Shelf Life: <strong>35–42 Days</strong></div>
+          </div>
+          <div class="impact-comp-card">
+            <div class="icc-badge amber">FFP • -18°C or colder</div>
+            <h4>🟡 Fresh Frozen Plasma</h4>
+            <p>Rich in clotting factors; critical for severe burn victims, liver failure, and shock.</p>
+            <div class="icc-meta">Shelf Life: <strong>1 Year</strong></div>
+          </div>
+          <div class="impact-comp-card">
+            <div class="icc-badge blue">Platelets • 20°C – 24°C</div>
+            <h4>🟠 Platelet Concentrate</h4>
+            <p>Essential for Dengue hemorrhagic fever, leukemia, and chemotherapy patients.</p>
+            <div class="icc-meta">Shelf Life: <strong>5 Days (Agitated)</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: GOVERNMENT SCHEMES & DONOR BENEFITS (INDIA & KARNATAKA) -->
+  <section class="page-section" id="govt-schemes">
+    <div class="web-container">
+      <div class="section-intro">
+        <div class="section-pill">PUBLIC HEALTH INITIATIVES • INDIA & KARNATAKA</div>
+        <h2 class="section-heading">Government Schemes & Rights for Blood Donors</h2>
+        <p class="section-subheading">
+          Official national and Karnataka state healthcare programs, leave entitlements, and legal protections empowering voluntary blood donors.
+        </p>
+      </div>
+
+      <div class="schemes-grid">
+        <!-- Scheme 1 -->
+        <div class="scheme-card">
+          <div class="scheme-top">
+            <span class="scheme-tag tag-gov">GOVT. OF INDIA (MoHFW)</span>
+            <span class="scheme-icon">🌐</span>
+          </div>
+          <h3>e-RaktKosh Centralized Blood Portal</h3>
+          <p>
+            A flagship Digital India initiative by the Ministry of Health & Family Welfare linking licensed blood centers nationwide for real-time inventory transparency, donor registration, and standardized barcoding.
+          </p>
+          <ul class="scheme-points">
+            <li>✓ Real-time blood bank stock visibility across India</li>
+            <li>✓ Centralized Blood Bank Licensing & Quality Audit</li>
+          </ul>
+          <a href="https://eraktkosh.mohfw.gov.in/" target="_blank" rel="noopener noreferrer" class="scheme-link">
+            Visit Official e-RaktKosh Portal ↗
+          </a>
+        </div>
+
+        <!-- Scheme 2 -->
+        <div class="scheme-card">
+          <div class="scheme-top">
+            <span class="scheme-tag tag-state">NBTC & KSBTC KARNATAKA</span>
+            <span class="scheme-icon">🪪</span>
+          </div>
+          <h3>Voluntary Donor Credit & Exemption Card</h3>
+          <p>
+            Issued by KSBTC-licensed blood banks across Bangalore and Karnataka to every verified voluntary donor, eliminating replacement-donor pressure during family medical emergencies.
+          </p>
+          <ul class="scheme-points">
+            <li>✓ Valid for 12 months for donor & immediate family</li>
+            <li>✓ Priority unit issuance at Govt. & Red Cross banks</li>
+          </ul>
+          <a href="https://nbtc.naco.gov.in/" target="_blank" rel="noopener noreferrer" class="scheme-link">
+            View NBTC Guidelines ↗
+          </a>
+        </div>
+
+        <!-- Scheme 3 -->
+        <div class="scheme-card">
+          <div class="scheme-top">
+            <span class="scheme-tag tag-leave">EMPLOYEE WELFARE (DoPT / KCSR)</span>
+            <span class="scheme-icon">🗓️</span>
+          </div>
+          <h3>Special Casual Leave for Employees</h3>
+          <p>
+            Under Central (DoPT) and Karnataka State Civil Services Rules, government employees (and participating PSUs/IT firms) receive paid <strong>Special Casual Leave</strong> on the day of blood donation.
+          </p>
+          <ul class="scheme-points">
+            <li>✓ 1 Day paid leave per donation upon certificate submission</li>
+            <li>✓ Permitted up to 4 times/year (men) & 3 times/year (women)</li>
+          </ul>
+          <button class="scheme-link-btn" onclick="sendQuickPrompt('Tell me about Special Casual Leave and donor certificates for blood donors')">
+            Ask JeevanBot About Leave Rules ➔
+          </button>
+        </div>
+
+        <!-- Scheme 4 -->
+        <div class="scheme-card">
+          <div class="scheme-top">
+            <span class="scheme-tag tag-health">AB-PMJAY • AROGYA KARNATAKA</span>
+            <span class="scheme-icon">🏥</span>
+          </div>
+          <h3>Ayushman Bharat — Arogya Karnataka</h3>
+          <p>
+            Integrates emergency transfusion therapy, crossmatching, and component processing into cashless tertiary healthcare packages for BPL and eligible state families at empanelled hospitals.
+          </p>
+          <ul class="scheme-points">
+            <li>✓ Zero out-of-pocket charges for eligible BPL patients</li>
+            <li>✓ Covers trauma, thalassemia & cardiac transfusion packages</li>
+          </ul>
+          <a href="https://arogya.karnataka.gov.in/" target="_blank" rel="noopener noreferrer" class="scheme-link">
+            Arogya Karnataka Official Info ↗
+          </a>
+        </div>
+
+        <!-- Scheme 5 -->
+        <div class="scheme-card">
+          <div class="scheme-top">
+            <span class="scheme-tag tag-legal">NBTC DIRECTIVE & SUPREME COURT</span>
+            <span class="scheme-icon">⚖️</span>
+          </div>
+          <h3>Standardized Zero-Profit Processing Cap</h3>
+          <p>
+            Whole human blood is legally not for sale. Under NBTC directives, accredited blood banks may only recover capped mandatory TTI testing & bag processing costs—never profit margins.
+          </p>
+          <ul class="scheme-points">
+            <li>✓ Mandatory HIV, HBV, HCV, Malaria & Syphilis screening</li>
+            <li>✓ Free issuance for thalassemia, hemophilia & BPL cases</li>
+          </ul>
+          <a href="https://naco.gov.in/" target="_blank" rel="noopener noreferrer" class="scheme-link">
+            NACO Blood Safety Standards ↗
+          </a>
+        </div>
+
+        <!-- Scheme 6 -->
+        <div class="scheme-card">
+          <div class="scheme-top">
+            <span class="scheme-tag tag-drive">NATIONAL VOLUNTARY DRIVE</span>
+            <span class="scheme-icon">🇮🇳</span>
+          </div>
+          <h3>Raktdaan Amrit Mahotsav & Paid-Donor Ban</h3>
+          <p>
+            Enforces the <em>Drugs & Cosmetics Act, 1940</em> ban on paid/professional donors while mobilizing verified voluntary youth donors via Aarogya Setu, e-RaktKosh, and college drives.
+          </p>
+          <ul class="scheme-points">
+            <li>✓ Eliminates "Dead Contacts" & commercial black-marketing</li>
+            <li>✓ Official National Voluntary Blood Donor E-Certificate</li>
+          </ul>
+          <button class="scheme-link-btn" onclick="navigateToSection('donors-section')">
+            Register as a Verified Hero Donor ➔
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: DONOR KNOWLEDGE HUB (MYTHS VS FACTS & PRE/POST CARE) -->
+  <section class="page-section bg-slate" id="donor-info">
+    <div class="web-container">
+      <div class="section-intro">
+        <div class="section-pill">CLINICAL AWARENESS & DONOR SAFETY</div>
+        <h2 class="section-heading">Donor Knowledge Hub: Care Guide & Myth Busting</h2>
+        <p class="section-subheading">
+          Medical facts to dispel common blood donation myths alongside essential pre- and post-donation recovery protocols.
+        </p>
+      </div>
+
+      <div class="knowledge-dual-grid">
+        <!-- Left: Interactive Myths vs Facts -->
+        <div class="web-card">
+          <div class="card-head-bar">
+            <h3>Myths vs. Clinical Facts</h3>
+            <span class="badge-blue res-badge">Tap to Expand</span>
+          </div>
+          <p class="card-sub">Select any common misconception below to inspect the medical evidence:</p>
+
+          <div class="myths-accordion" id="mythsAccordion">
+            <div class="myth-item open" onclick="toggleMythItem(this)">
+              <div class="myth-q">
+                <span>❌ <strong>Myth:</strong> "Donating blood makes you weak and permanently lowers immunity."</span>
+                <span class="myth-toggle-icon">−</span>
+              </div>
+              <div class="myth-a">
+                ✅ <strong>Clinical Fact:</strong> Your body replaces the donated fluid (plasma) within <strong>24–48 hours</strong> and red blood cells within 4–6 weeks. Normal daily work can resume after 15 minutes of rest, and white blood cells / immunity remain completely unaffected.
+              </div>
+            </div>
+
+            <div class="myth-item" onclick="toggleMythItem(this)">
+              <div class="myth-q">
+                <span>❌ <strong>Myth:</strong> "You can contract infections like HIV while donating blood."</span>
+                <span class="myth-toggle-icon">+</span>
+              </div>
+              <div class="myth-a">
+                ✅ <strong>Clinical Fact:</strong> Impossible at licensed blood banks. Every donor uses a brand-new, factory-sealed, sterile disposable needle and collection bag that is punctured once and immediately destroyed after collection.
+              </div>
+            </div>
+
+            <div class="myth-item" onclick="toggleMythItem(this)">
+              <div class="myth-q">
+                <span>❌ <strong>Myth:</strong> "Vegetarians don't have enough iron to donate safely."</span>
+                <span class="myth-toggle-icon">+</span>
+              </div>
+              <div class="myth-a">
+                ✅ <strong>Clinical Fact:</strong> Vegetarians regularly maintain healthy hemoglobin (≥ 12.5 g/dL) through balanced diets containing ragi, spinach, lentils (dal), chickpeas, dates, jaggery, and Vitamin C-rich fruits that boost iron absorption.
+              </div>
+            </div>
+
+            <div class="myth-item" onclick="toggleMythItem(this)">
+              <div class="myth-q">
+                <span>❌ <strong>Myth:</strong> "Donating blood causes weight gain or rapid weight loss."</span>
+                <span class="myth-toggle-icon">+</span>
+              </div>
+              <div class="myth-a">
+                ✅ <strong>Clinical Fact:</strong> Giving 450 ml of blood temporarily burns roughly <strong>650 kcal</strong> as your bone marrow regenerates new cells, but it does not alter metabolism or cause long-term weight fluctuations.
+              </div>
+            </div>
+
+            <div class="myth-item" onclick="toggleMythItem(this)">
+              <div class="myth-q">
+                <span>❌ <strong>Myth:</strong> "People with mild diabetes or controlled BP can never donate."</span>
+                <span class="myth-toggle-icon">+</span>
+              </div>
+              <div class="myth-a">
+                ✅ <strong>Clinical Fact:</strong> Individuals with diet- or oral-medication-controlled Type 2 diabetes (not on insulin) and controlled hypertension (BP within 100–140 / 60–90 mmHg) are generally eligible after physician screening.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Pre/Post Care & Iron Recovery Foods -->
+        <div class="web-card">
+          <div class="card-head-bar">
+            <h3>Pre & Post-Donation Care Protocol</h3>
+            <span class="badge-green res-badge">Safety Checklist</span>
+          </div>
+          <p class="card-sub">Follow these clinical guidelines for a comfortable, dizziness-free donation experience:</p>
+
+          <div class="care-checklist-grid">
+            <div class="care-box before-box">
+              <h4>🍽️ Before You Donate (1–3 Hours Prior)</h4>
+              <ul>
+                <li><strong>Hydrate Well:</strong> Drink at least 500 ml of water or fresh juice beforehand.</li>
+                <li><strong>Never Donate Fasting:</strong> Eat a nutritious, low-fat meal 1–2 hours prior.</li>
+                <li><strong>Rest & Avoid Alcohol:</strong> Sleep ≥ 6 hours; zero alcohol for 24 hours prior.</li>
+                <li><strong>Bring Valid ID:</strong> Carry Aadhaar / Driving License / Govt. Photo ID.</li>
+              </ul>
+            </div>
+
+            <div class="care-box after-box">
+              <h4>🩹 After You Donate (Next 24 Hours)</h4>
+              <ul>
+                <li><strong>Rest 15 Minutes:</strong> Enjoy refreshments at the blood bank before leaving.</li>
+                <li><strong>Keep Bandage On:</strong> Leave the sterile strip on for at least 4–6 hours.</li>
+                <li><strong>Skip Heavy Lifting:</strong> Avoid strenuous gym workouts or heavy lifting for 24h.</li>
+                <li><strong>Replenish Iron:</strong> Eat iron + Vitamin C rich foods over the next week.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="iron-foods-strip">
+            <div class="ifs-title">🥗 Top Iron-Recovery Foods for Bangalore Donors:</div>
+            <div class="ifs-chips">
+              <span>🥬 Spinach & Methi</span>
+              <span>🌾 Ragi (Finger Millet)</span>
+              <span>🌴 Dates & Jaggery</span>
+              <span>🫘 Lentils & Rajma</span>
+              <span>🍊 Amla / Orange (Vit-C)</span>
+              <span>🥜 Roasted Peanuts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ANDROID APP SHOWCASE BANNER -->
   <section class="app-showcase-section">
     <div class="web-container showcase-grid">
@@ -696,21 +1035,35 @@
       </div>
     </div>
 
+    <!-- Real-Time Customer Location Bar -->
+    <div class="chat-location-bar">
+      <div class="clb-info">
+        <span class="clb-pin">📍</span>
+        <span id="chatCurrentLocText" class="clb-text">Location: <strong>Bangalore Hub (Koramangala)</strong></span>
+      </div>
+      <button class="clb-btn" id="btnDetectLocation" onclick="requestCustomerLiveLocation()" title="Detect browser GPS coordinates">
+        <span>📡 Detect GPS</span>
+      </button>
+    </div>
+
     <!-- Emergency Protocol Alert Banner -->
     <div class="chat-emergency-banner">
       <span class="ceb-icon">🚨</span>
       <div class="ceb-text">
-        <strong>Golden Hour Distress Hotline:</strong> Type patient requirement (e.g. <em>"Need 2 units O- at St Johns"</em>) or tap <strong>🚨 SOS</strong> below.
+        <strong>Golden Hour Distress Hotline:</strong> Type requirement (e.g. <em>"Need 2 units O- at Indiranagar"</em>) or tap <strong>🚨 SOS</strong> below.
       </div>
     </div>
 
     <!-- Quick Prompt Chips Carousel -->
     <div class="chat-quick-chips">
-      <button class="quick-chip danger" onclick="sendQuickPrompt('I need blood urgently for an emergency patient!')">🚨 Urgent SOS Need</button>
+      <button class="quick-chip location-chip" onclick="findClosestBloodBanksToCustomer()">📍 Closest to Me</button>
+      <button class="quick-chip danger" onclick="sendQuickPrompt('Emergency: Find easiest availability and shortest travel time for O- blood from my location!')">⚡ Shortest Route for O-</button>
       <button class="quick-chip" onclick="sendQuickPrompt('Check live blood stock in Bangalore')">📊 Bangalore Live Stock</button>
-      <button class="quick-chip" onclick="sendQuickPrompt('Check O- stock in Bangalore hospitals')">🔍 Find O- Units</button>
-      <button class="quick-chip" onclick="sendQuickPrompt('Who can receive O- blood?')">🧪 Compatibility</button>
-      <button class="quick-chip" onclick="sendQuickPrompt('Can I donate blood today? What are the medical rules?')">⏳ 90-Day Rule</button>
+      <button class="quick-chip" onclick="sendQuickPrompt('What government schemes exist for blood donors in India and Karnataka?')">🏛️ Govt Schemes</button>
+      <button class="quick-chip" onclick="sendQuickPrompt('How does the blood donation process work step by step?')">🩸 Donation Process</button>
+      <button class="quick-chip" onclick="sendQuickPrompt('What if a patient has Bombay Blood Group?')">🧬 Bombay Blood Type</button>
+      <button class="quick-chip" onclick="sendQuickPrompt('Can I donate blood if I drank alcohol yesterday?')">⏳ Alcohol / Tattoo Rules</button>
+      <button class="quick-chip" onclick="sendQuickPrompt('What is the emergency uncrossmatched blood protocol?')">⏱️ Emergency Crossmatch</button>
       <button class="quick-chip" onclick="sendQuickPrompt('Show emergency helplines in Bangalore')">📞 Hospital Helplines</button>
     </div>
 
@@ -751,13 +1104,14 @@
       </div>
 
       <div class="footer-col">
-        <h4>Core Modules</h4>
+        <h4>Core Modules & Guides</h4>
         <ul class="footer-links">
           <li><a href="#search-section">Slide 8 Search Engine</a></li>
           <li><a href="#stock-section">Live Stock Matrix (ACID)</a></li>
-          <li><a href="#donors-section">Verified Donor Registry</a></li>
+          <li><a href="#donation-demo">Donation Process Demo</a></li>
+          <li><a href="#govt-schemes">Govt. Schemes & Donor Rights</a></li>
+          <li><a href="#donor-info">Myths vs. Facts & Care Guide</a></li>
           <li><a href="#emergency-section">Distress Broadcast Queue</a></li>
-          <li><a href="#clinical-tools">Transfusion Compatibility</a></li>
         </ul>
       </div>
 

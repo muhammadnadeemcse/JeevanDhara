@@ -301,16 +301,17 @@ button, input, select, textarea {
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 .nav-link {
-  padding: 8px 14px;
-  font-size: 14px;
+  padding: 7px 10px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-slate);
   border-radius: var(--radius-sm);
   transition: all 0.2s;
+  white-space: nowrap;
 }
 
 .nav-link:hover {
@@ -2462,5 +2463,713 @@ button, input, select, textarea {
   .chat-launcher {
     right: 16px;
     bottom: 20px;
+  }
+}
+
+/* Real-Time Customer Location Bar (Chatbot Geo-Routing) */
+.chat-location-bar {
+  background-color: #F1F5F9;
+  border-bottom: 1px solid var(--border-light);
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.clb-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.clb-pin {
+  font-size: 13px;
+}
+
+.clb-text {
+  color: var(--text-slate);
+}
+
+.clb-btn {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: var(--primary-navy);
+  border-radius: var(--radius-full);
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.clb-btn:hover {
+  background-color: #EFF6FF;
+  border-color: #3B82F6;
+  color: #1D4ED8;
+}
+
+.quick-chip.location-chip {
+  background-color: #EFF6FF;
+  border-color: #BFDBFE;
+  color: #1D4ED8;
+  font-weight: 700;
+}
+
+.quick-chip.location-chip:hover {
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+  border-color: #1D4ED8;
+}
+
+/* Chat Route Cards with Turn-by-Turn Maps Navigation */
+.chat-route-card {
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin-top: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  border-left: 4px solid var(--accent-green);
+}
+
+.chat-route-card.optimal {
+  border-left-color: var(--primary-crimson);
+  background: linear-gradient(135deg, #FFF1F2 0%, #FFFFFF 100%);
+}
+
+.crc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+
+.crc-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary-navy);
+}
+
+.crc-eta-tag {
+  background-color: var(--accent-green-light);
+  color: var(--accent-green);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.crc-eta-tag.urgent {
+  background-color: #FEE2E2;
+  color: var(--primary-crimson);
+}
+
+.crc-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.crc-stock-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background-color: #F8FAFC;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.crc-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.crc-btn {
+  flex: 1;
+  padding: 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.15s;
+}
+
+.crc-btn-maps {
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+  border: 1px solid #1D4ED8;
+}
+
+.crc-btn-maps:hover {
+  background-color: #1E40AF;
+}
+
+.crc-btn-call {
+  background-color: #FFFFFF;
+  color: var(--primary-crimson);
+  border: 1px solid var(--primary-crimson);
+}
+
+.crc-btn-call:hover {
+  background-color: var(--primary-crimson);
+  color: #FFFFFF;
+}
+
+/* ------------------------------------------------------------- */
+/* 16. INTERACTIVE BLOOD DONATION PROCESS DEMO (#donation-demo) */
+/* ------------------------------------------------------------- */
+.demo-stage-container {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  margin-bottom: 36px;
+}
+
+.demo-stepper-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background-color: #F8FAFC;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.demo-step-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 12px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border-light);
+  cursor: pointer;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.demo-step-btn:last-child {
+  border-right: none;
+}
+
+.demo-step-btn:hover {
+  background-color: #F1F5F9;
+  color: var(--primary-navy);
+}
+
+.demo-step-btn.active {
+  background-color: #FFFFFF;
+  color: var(--primary-crimson);
+  box-shadow: inset 0 -3px 0 var(--primary-crimson);
+}
+
+.demo-step-btn.completed .dsb-num {
+  background-color: var(--accent-green);
+  color: #FFFFFF;
+  border-color: var(--accent-green);
+}
+
+.dsb-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: #E2E8F0;
+  color: var(--text-slate);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.demo-step-btn.active .dsb-num {
+  background-color: var(--primary-crimson);
+  color: #FFFFFF;
+}
+
+.demo-progress-track {
+  height: 5px;
+  background-color: #E2E8F0;
+  width: 100%;
+}
+
+.demo-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-crimson), #E11D48);
+  transition: width 0.35s ease;
+}
+
+.demo-stage-body {
+  padding: 36px;
+}
+
+.demo-stage-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 36px;
+  align-items: center;
+  animation: msgFadeIn 0.25s ease-out;
+}
+
+.demo-visual-box {
+  background: linear-gradient(135deg, #0B2545 0%, #173B68 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-float);
+}
+
+.demo-visual-box::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 130px;
+  height: 130px;
+  background: rgba(200, 29, 49, 0.22);
+  border-radius: 50%;
+}
+
+.dvb-emoji {
+  font-size: 56px;
+  margin-bottom: 14px;
+  display: inline-block;
+}
+
+.dvb-stage-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  background-color: rgba(255, 255, 255, 0.14);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
+}
+
+.dvb-vital-metric {
+  margin-top: 16px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #E2E8F0;
+}
+
+.demo-details-col h3 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary-navy);
+  margin-bottom: 10px;
+}
+
+.demo-details-col p {
+  font-size: 15px;
+  color: var(--text-slate);
+  margin-bottom: 20px;
+  line-height: 1.65;
+}
+
+.demo-checks-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.demo-checks-list li {
+  background-color: #F8FAFC;
+  border: 1px solid var(--border-light);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary-navy);
+}
+
+.demo-controls-footer {
+  padding: 16px 28px;
+  background-color: #F8FAFC;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dcf-timer-pill {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-slate);
+}
+
+.dcf-right {
+  display: flex;
+  gap: 10px;
+}
+
+/* 1 Donation Saves 3 Lives Banner */
+.impact-split-banner {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-card);
+}
+
+.isb-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 28px auto;
+}
+
+.isb-header h3 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primary-navy);
+  margin-bottom: 8px;
+}
+
+.isb-header p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.impact-cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.impact-comp-card {
+  background-color: #F8FAFC;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.impact-comp-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+  background-color: #FFFFFF;
+}
+
+.icc-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: var(--radius-xs);
+  margin-bottom: 10px;
+}
+
+.icc-badge.red { background-color: #FEE2E2; color: var(--primary-crimson); }
+.icc-badge.amber { background-color: var(--accent-amber-light); color: var(--accent-amber); }
+.icc-badge.blue { background-color: var(--accent-blue-light); color: var(--accent-blue); }
+
+.impact-comp-card h4 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--primary-navy);
+  margin-bottom: 8px;
+}
+
+.impact-comp-card p {
+  font-size: 13px;
+  color: var(--text-slate);
+  margin-bottom: 14px;
+}
+
+.icc-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-light);
+  padding-top: 10px;
+}
+
+/* ------------------------------------------------------------- */
+/* 17. GOVERNMENT SCHEMES FOR BLOOD DONORS (#govt-schemes) */
+/* ------------------------------------------------------------- */
+.schemes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.scheme-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.scheme-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+  border-color: rgba(200, 29, 49, 0.35);
+}
+
+.scheme-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.scheme-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.tag-gov { background-color: #DBEAFE; color: #1D4ED8; }
+.tag-state { background-color: #FEE2E2; color: #C81D31; }
+.tag-leave { background-color: #D1FAE5; color: #059669; }
+.tag-health { background-color: #FEF3C7; color: #B45309; }
+.tag-legal { background-color: #EDE9FE; color: #6D28D9; }
+.tag-drive { background-color: #E0F2FE; color: #0369A1; }
+
+.scheme-icon {
+  font-size: 24px;
+}
+
+.scheme-card h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary-navy);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.scheme-card p {
+  font-size: 13px;
+  color: var(--text-slate);
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+.scheme-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary-navy);
+}
+
+.scheme-link, .scheme-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background-color: #F8FAFC;
+  border: 1px solid var(--border-subtle);
+  color: var(--primary-navy);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.scheme-link:hover, .scheme-link-btn:hover {
+  background-color: var(--primary-navy);
+  color: #FFFFFF;
+  border-color: var(--primary-navy);
+}
+
+/* ------------------------------------------------------------- */
+/* 18. DONOR KNOWLEDGE HUB: MYTHS VS FACTS & CARE (#donor-info) */
+/* ------------------------------------------------------------- */
+.knowledge-dual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.myths-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.myth-item {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background-color: #F8FAFC;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.myth-item.open {
+  border-color: var(--primary-crimson);
+  background-color: #FFFFFF;
+}
+
+.myth-q {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--primary-navy);
+}
+
+.myth-toggle-icon {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-crimson);
+  flex-shrink: 0;
+}
+
+.myth-a {
+  display: none;
+  padding: 0 16px 14px 16px;
+  font-size: 13px;
+  color: var(--text-slate);
+  line-height: 1.55;
+  border-top: 1px dashed var(--border-light);
+  padding-top: 12px;
+}
+
+.myth-item.open .myth-a {
+  display: block;
+}
+
+.care-checklist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.care-box {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+}
+
+.before-box {
+  background-color: #EFF6FF;
+  border-color: #BFDBFE;
+}
+
+.after-box {
+  background-color: #ECFDF5;
+  border-color: #A7F3D0;
+}
+
+.care-box h4 {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--primary-navy);
+  margin-bottom: 10px;
+}
+
+.care-box ul {
+  padding-left: 16px;
+  font-size: 12px;
+  color: var(--text-slate);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.iron-foods-strip {
+  background-color: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.ifs-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #92400E;
+  margin-bottom: 10px;
+}
+
+.ifs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ifs-chips span {
+  background-color: #FFFFFF;
+  border: 1px solid #FCD34D;
+  color: #78350F;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+/* Responsive Breakpoints for New Sections */
+@media (max-width: 1024px) {
+  .demo-stepper-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .demo-stage-grid,
+  .impact-cards-3,
+  .schemes-grid,
+  .knowledge-dual-grid,
+  .care-checklist-grid {
+    grid-template-columns: 1fr;
+  }
+  .demo-checks-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .demo-stepper-bar {
+    grid-template-columns: 1fr;
   }
 }
